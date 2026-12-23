@@ -78,6 +78,28 @@
             "aspect": 1.6,
             "color": "#f8f8f8"
           }
+        },
+        "configurator": {
+          "desktop": {
+            "widths": [
+              480,
+              800,
+              1200,
+              1800,
+              2400
+            ],
+            "aspect": 1.6,
+            "color": "#f8f8f8"
+          },
+          "mobile": {
+            "widths": [
+              180,
+              300,
+              600
+            ],
+            "aspect": 0.4621,
+            "color": "#f8f8f8"
+          }
         }
       }
     },

@@ -1,5 +1,6 @@
 import React from "react";
 import { site } from "../data/site.mjs";
+import { directoryPaths } from "../data/services.mjs";
 import { Icon, Logo } from "./Brand.jsx";
 
 // `alternates` maps each language to this page's translation (home by default).
@@ -18,6 +19,11 @@ export function LangSwitch({ t, locale, alternates = site.localePaths }) {
 // `base` is "" on the home page and the localized home path on other pages,
 // so section links keep working from the legal pages.
 export function SiteHeader({ t, locale, base = "", showLang = true, solid = false, alternates }) {
+  const links = [
+    ...t.nav.links.filter(({ id }) => id !== "contact"),
+    { id: "solutions", label: "Solutions", href: directoryPaths[locale].solutions },
+    { id: "blog", label: "Blog", href: directoryPaths[locale].blog },
+  ];
   return (
     <>
       <header className={solid ? "site-header is-solid" : "site-header"} data-header>
@@ -27,9 +33,9 @@ export function SiteHeader({ t, locale, base = "", showLang = true, solid = fals
           </a>
           <nav className="nav-links" aria-label={t.nav.label}>
             <ul>
-              {t.nav.links.map((link) => (
+              {links.map((link) => (
                 <li key={link.id}>
-                  <a className="nav-link" href={`${base}#${link.id}`} data-nav-link={link.id}>
+                  <a className="nav-link" href={link.href || `${base}#${link.id}`} data-nav-link={link.href ? undefined : link.id}>
                     {link.label}
                   </a>
                 </li>
@@ -65,9 +71,9 @@ export function SiteHeader({ t, locale, base = "", showLang = true, solid = fals
       <div id="mobile-menu" className="menu-panel" data-menu inert>
         <nav aria-label={t.nav.label}>
           <ul className="menu-list">
-            {t.nav.links.map((link, index) => (
+            {links.map((link, index) => (
               <li key={link.id}>
-                <a href={`${base}#${link.id}`} style={{ "--i": index }} data-menu-link>
+                <a href={link.href || `${base}#${link.id}`} style={{ "--i": index }} data-menu-link>
                   <span className="num">0{index + 1}</span>
                   {link.label}
                 </a>

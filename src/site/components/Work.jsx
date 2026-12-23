@@ -149,7 +149,7 @@ function MoreWork({ t, locale }) {
               ) : (
                 <div className="more-row">
                   {cells}
-                  <span className="more-end">{t.work.privateLabel}</span>
+                  {project.private && <span className="more-end">{t.work.privateLabel}</span>}
                 </div>
               )}
             </li>

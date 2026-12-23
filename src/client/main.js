@@ -159,7 +159,13 @@ if ("IntersectionObserver" in window) {
 
 /* ─── Hero pixel waves ─────────────────────────────────────────── */
 const heroWaves = document.querySelector("[data-hero-waves]");
-if (heroWaves) initHeroWaves(heroWaves, { reduceMotion });
+if (heroWaves) {
+  const startWaves = () => {
+    requestAnimationFrame(() => requestAnimationFrame(() => initHeroWaves(heroWaves, { reduceMotion, finePointer })));
+  };
+  if (document.readyState === "complete") startWaves();
+  else window.addEventListener("load", startWaves, { once: true });
+}
 
 /* ─── Pointer glows & hero depth (desktop pointers only) ───────── */
 if (finePointer.matches) {
@@ -211,12 +217,15 @@ if (finePointer.matches) {
 const form = document.querySelector("[data-contact-form]");
 
 if (form) {
+  form.noValidate = true;
   const messages = JSON.parse(form.dataset.messages);
   const status = form.querySelector("[data-form-status]");
   const submit = form.querySelector("[data-submit]");
   const submitLabel = form.querySelector("[data-submit-label]");
   const defaultLabel = submitLabel.textContent;
   const requiredFields = ["nom", "email", "projet", "message"];
+  const context = form.dataset.formContext;
+  let submitting = false;
 
   const controlsFor = (name) => {
     const field = form.elements[name];
@@ -292,6 +301,7 @@ if (form) {
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (submitting) return;
     const data = { nom: "", email: "", projet: "", message: "", ...Object.fromEntries(new FormData(form)) };
     const errors = validate(data);
     requiredFields.forEach((name) => setError(name, errors[name]));
@@ -303,29 +313,57 @@ if (form) {
       return;
     }
 
+    submitting = true;
     submit.disabled = true;
+    form.setAttribute("aria-busy", "true");
     submitLabel.textContent = messages.sending;
     status.className = "form-status";
     status.textContent = "";
 
+    track("contact_form_submission", { context });
     try {
       const response = await fetch(form.action, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        // Time on page lets the server spot bots that post instantly.
-        body: JSON.stringify({ ...data, elapsed: Math.round(performance.now()) }),
+        body: JSON.stringify(data),
       });
       const payload = await response.json().catch(() => ({}));
       if (!response.ok || !payload.ok) throw new Error(payload.reason || `HTTP ${response.status}`);
       form.reset();
       showStatus("success", messages.success);
-      track("brief_sent", { type: data.projet, timeline: data.delai });
-    } catch (error) {
+      if (payload.delivered === true) track("lead_submission_success", { context });
+    } catch {
       showStatus("error", messages.failure, whatsappBrief(data));
-      track("brief_failed", { reason: error.message });
+      track("lead_submission_failed", { context });
     } finally {
+      submitting = false;
       submit.disabled = false;
+      form.removeAttribute("aria-busy");
       submitLabel.textContent = defaultLabel;
     }
   });
+  form.hidden = false;
+  form.parentElement.querySelector("[data-form-fallback]").hidden = true;
 }
+
+const blog = document.querySelector("[data-blog-list]");
+if (blog) {
+  const filter = blog.querySelector("[data-blog-filter]");
+  const search = blog.querySelector("[data-blog-search]");
+  const category = blog.querySelector("[data-blog-select]");
+  const empty = blog.querySelector("[data-blog-empty]");
+  const normalize = (text) => text.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
+  const cards = [...blog.querySelectorAll("[data-blog-category]")].map((card) => ({ card, text: normalize(card.textContent) }));
+  function filterArticles() {
+    const query = normalize(search.value).trim().split(/\s+/);
+    for (const { card, text } of cards) {
+      card.hidden = Boolean(category.value && card.dataset.blogCategory !== category.value) || !query.every((word) => text.includes(word));
+    }
+    empty.hidden = cards.some(({ card }) => !card.hidden);
+  }
+  filter.hidden = false;
+  search.addEventListener("input", filterArticles);
+  category.addEventListener("change", filterArticles);
+}
+
+root.classList.add("js");

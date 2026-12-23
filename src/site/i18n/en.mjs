@@ -2,9 +2,9 @@ export default {
   locale: "en",
   ogLocale: "en_US",
   meta: {
-    title: "Web Development Agency in Casablanca, Morocco | PixelWaves Digital",
+    title: "Web Agency in Casablanca, Morocco | PixelWaves Digital",
     description:
-      "Web agency in Casablanca building fast websites, e-commerce stores, booking platforms, SaaS and mobile apps with Next.js, React and Flutter. For clients in Morocco, Europe and the UAE. Get a quote.",
+      "PixelWaves Digital is a Casablanca web agency building websites, e-commerce stores, booking platforms and mobile apps for businesses in Morocco and abroad.",
   },
   skipLink: "Skip to content",
   newTab: "(opens in a new tab)",

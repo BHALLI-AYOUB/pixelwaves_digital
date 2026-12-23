@@ -75,7 +75,7 @@ export const legalPages = [
       {
         heading: "Données collectées",
         body: [
-          "Via le formulaire de contact : nom, email, téléphone (facultatif), type de projet, délai souhaité et message. Aucune autre donnée personnelle n'est collectée.",
+          "Le formulaire de contact recueille le nom, l’adresse email, le téléphone (facultatif), le type de projet, le délai souhaité, la fourchette de budget (facultative) et le message.",
         ],
       },
       {
@@ -87,7 +87,7 @@ export const legalPages = [
       {
         heading: "Mesure d'audience",
         body: [
-          "Le site utilise une mesure d'audience respectueuse de la vie privée, sans cookies et sans identification individuelle des visiteurs : elle ne sert qu'à comprendre quelles pages et quels projets intéressent nos visiteurs.",
+          "Nous utilisons Umami Cloud pour mesurer l’audience sans cookies. Les statistiques portent sur les pages consultées, la provenance du trafic, les interactions avec les projets et les liens de contact, ainsi que les performances de chargement. Le contenu du formulaire reste séparé de ces statistiques.",
         ],
       },
       {

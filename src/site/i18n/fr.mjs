@@ -2,9 +2,9 @@ export default {
   locale: "fr",
   ogLocale: "fr_FR",
   meta: {
-    title: "Agence Web à Casablanca : Création de Sites Web & E-commerce | PixelWaves",
+    title: "Agence web à Casablanca | PixelWaves Digital",
     description:
-      "Agence web à Casablanca : création de sites internet, boutiques e-commerce, plateformes de réservation, SaaS et applications mobiles. Next.js, React, Flutter. Maroc, France, Belgique, Suisse. Demandez un devis.",
+      "PixelWaves Digital, agence web à Casablanca, crée des sites internet, des boutiques e-commerce et des applications mobiles pour les entreprises au Maroc.",
   },
   skipLink: "Aller au contenu",
   newTab: "(s'ouvre dans un nouvel onglet)",

@@ -3,6 +3,8 @@
 // preselects the matching project type in the contact form (`formValue`, from the radio
 // options in the i18n files). Keep every claim backed by the portfolio.
 
+import { expandedServices, industryPages } from "./solutions.mjs";
+
 export const servicePages = [
   {
     id: "website",
@@ -352,11 +354,96 @@ export const servicePages = [
       ],
     },
   },
+  {
+    id: "mobile",
+    projects: ["ffastcar"],
+    formValue: { en: "Mobile app", fr: "Application mobile" },
+    en: {
+      slug: "mobile-app-development-casablanca",
+      navLabel: "Mobile app development",
+      metaTitle: "Mobile App Development in Casablanca | PixelWaves Digital",
+      metaDescription:
+        "PixelWaves Digital develops Flutter apps for iOS and Android in Casablanca, from booking and field-service apps to customer portals connected to your business tools.",
+      kicker: "Mobile development",
+      h1: "Mobile app development in Casablanca",
+      lead: "We design and build iOS and Android apps for businesses in Morocco. We map your customer journey first, then connect the app to the tools your team already uses.",
+      intro: "From the first prototype to store submission, we build Flutter apps around the tasks your customers and teams need to complete on a phone.",
+      example: "Wash Up is our mobile app project for at-home car washing. AB Fast Car shows our work on a related challenge, helping customers request a service from their phone.",
+      features: [
+        "Clickable prototypes for testing the main flows before development",
+        "iOS and Android development from a shared Flutter codebase",
+        "Booking flows, customer accounts and notifications where needed",
+        "Integration with existing APIs, back-office tools and web platforms",
+        "Device testing and App Store and Google Play submission support",
+      ],
+      stack: ["Flutter", "Dart", "iOS", "Android"],
+      faq: [
+        {
+          q: "Can one app support both iOS and Android?",
+          a: "Yes. Flutter lets us share the core interface and business logic across both platforms. We test on each platform and handle platform-specific requirements such as permissions and store releases.",
+        },
+        {
+          q: "When does a business need a mobile app?",
+          a: "An app makes sense when customers return regularly or need phone features such as push notifications or the camera. For a service that people use occasionally, we can evaluate a mobile-friendly web flow first.",
+        },
+        {
+          q: "What determines the cost of an app?",
+          a: "The estimate depends on the users and workflows, the integrations, and whether you already have a backend. We agree on the first release scope before estimating the build.",
+        },
+      ],
+    },
+    fr: {
+      slug: "developpement-application-mobile-casablanca",
+      navLabel: "Développement d’applications mobiles",
+      metaTitle: "Développement d’application mobile à Casablanca | PixelWaves",
+      metaDescription:
+        "PixelWaves Digital développe à Casablanca des applications Flutter pour iOS et Android, avec réservation, espaces clients et intégration à vos outils métier.",
+      kicker: "Développement mobile",
+      h1: "Développement d’applications mobiles à Casablanca",
+      lead: "Nous concevons et développons des applications iOS et Android pour les entreprises au Maroc. Nous étudions le parcours de vos clients, puis connectons l’application aux outils de votre équipe.",
+      intro: "Du prototype à la soumission sur les stores, nous développons des applications Flutter adaptées aux tâches que vos clients et vos équipes réalisent sur leur téléphone.",
+      example: "Wash Up est notre projet d’application mobile pour le lavage auto à domicile. Le site d’AB Fast Car montre aussi comment nous facilitons une demande de service sur téléphone.",
+      features: [
+        "Prototypes interactifs pour tester les parcours avant le développement",
+        "Développement iOS et Android avec un code Flutter partagé",
+        "Réservation, espaces clients et notifications selon les besoins",
+        "Connexion à vos API, outils métier et plateformes web",
+        "Tests sur appareils et accompagnement à la soumission sur l’App Store et Google Play",
+      ],
+      stack: ["Flutter", "Dart", "iOS", "Android"],
+      faq: [
+        {
+          q: "Une application peut-elle fonctionner sur iOS et Android ?",
+          a: "Oui. Flutter permet de partager l’interface et la logique métier. Nous testons chaque plateforme et prenons en charge ses exigences propres, comme les permissions et la publication.",
+        },
+        {
+          q: "Quand une entreprise a-t-elle besoin d’une application mobile ?",
+          a: "Une application est pertinente quand les clients reviennent régulièrement ou utilisent des fonctions du téléphone comme les notifications ou l’appareil photo. Pour un usage ponctuel, nous pouvons d’abord étudier un parcours web adapté au mobile.",
+        },
+        {
+          q: "De quoi dépend le prix d’une application mobile ?",
+          a: "Le devis dépend des utilisateurs, des parcours, des intégrations et de l’existence ou non d’un backend. Nous définissons le périmètre de la première version avant de chiffrer le développement.",
+        },
+      ],
+    },
+  },
+  ...expandedServices,
 ];
 
+export { industryPages };
+
+export const directoryPaths = {
+  en: { services: "/services/", solutions: "/solutions/", blog: "/blog/" },
+  fr: { services: "/fr/services/", solutions: "/fr/solutions/", blog: "/fr/blog/" },
+};
+
+export function directoryAlternates(directory) {
+  return { en: directoryPaths.en[directory], fr: directoryPaths.fr[directory] };
+}
+
 export const servicePaths = {
-  en: (page) => `/services/${page.en.slug}/`,
-  fr: (page) => `/fr/services/${page.fr.slug}/`,
+  en: (page) => `${directoryPaths.en[industryPages.includes(page) ? "solutions" : "services"]}${page.en.slug}/`,
+  fr: (page) => `${directoryPaths.fr[industryPages.includes(page) ? "solutions" : "services"]}${page.fr.slug}/`,
 };
 
 export function serviceAlternates(page) {

@@ -1,5 +1,5 @@
 import React from "react";
-import { servicePages, servicePaths } from "../data/services.mjs";
+import { directoryPaths, servicePages, servicePaths } from "../data/services.mjs";
 import { Icon } from "./Brand.jsx";
 
 export function Services({ t, locale }) {
@@ -23,13 +23,15 @@ export function Services({ t, locale }) {
             </span>
           </a>
           <ul className="service-page-links">
-            {servicePages.map((page) => (
+            {servicePages.slice(0, 5).map((page) => (
               <li key={page.id}>
                 <a className="link-underline" href={servicePaths[locale](page)}>
                   {page[locale].navLabel}
                 </a>
               </li>
             ))}
+            <li><a className="link-underline" href={directoryPaths[locale].services}>{locale === "fr" ? "Tous les services" : "All services"}</a></li>
+            <li><a className="link-underline" href={directoryPaths[locale].solutions}>{locale === "fr" ? "Solutions par secteur" : "Solutions by industry"}</a></li>
           </ul>
         </div>
 

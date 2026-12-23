@@ -1,7 +1,7 @@
 {
   "name": "PixelWaves Digital — Studio",
   "short_name": "PixelWaves",
-  "description": "Web agency in Casablanca building fast websites, e-commerce stores, booking platforms, SaaS and mobile apps with Next.js, React and Flutter. For clients in Morocco, Europe and the UAE. Get a quote.",
+  "description": "PixelWaves Digital is a Casablanca web agency building websites, e-commerce stores, booking platforms and mobile apps for businesses in Morocco and abroad.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#07060b",

@@ -8,18 +8,19 @@ import { ServiceContent } from "./components/ServicePage.jsx";
 import { Faq, Process, Services } from "./components/Services.jsx";
 import { Work } from "./components/Work.jsx";
 import { projects } from "./data/projects.mjs";
-import { serviceAlternates, servicePaths } from "./data/services.mjs";
+import { directoryPaths, industryPages, serviceAlternates, servicePages, servicePaths } from "./data/services.mjs";
 import { absoluteUrl, caseAlternates, casePaths, site } from "./data/site.mjs";
 import { Document } from "./Document.jsx";
 
 function homeJsonLd(t, locale) {
   const pathname = site.localePaths[locale];
   const organizationId = absoluteUrl("/#organization");
+  const websiteId = absoluteUrl("/#website");
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "ProfessionalService",
+        "@type": ["Organization", "ProfessionalService"],
         "@id": organizationId,
         name: site.name,
         description: t.meta.description,
@@ -40,20 +41,34 @@ function homeJsonLd(t, locale) {
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: t.services.label,
-          itemListElement: t.services.items.map((service) => ({
-            "@type": "Offer",
-            itemOffered: { "@type": "Service", name: service.title, description: service.text, areaServed: site.areaServed },
-          })),
+          itemListElement: servicePages.map((page) => {
+            const serviceUrl = absoluteUrl(servicePaths[locale](page));
+            return {
+              "@type": "Offer",
+              itemOffered: { "@id": `${serviceUrl}#service`, "@type": "Service", name: page[locale].navLabel, url: serviceUrl },
+            };
+          }),
         },
         knowsAbout: t.services.items.map((service) => service.title),
         sameAs: site.socials.map((social) => social.href),
       },
       {
         "@type": "WebSite",
+        "@id": websiteId,
         name: site.name,
+        alternateName: site.shortName,
+        url: absoluteUrl("/"),
+        inLanguage: ["en", "fr"],
+        publisher: { "@id": organizationId },
+      },
+      {
+        "@type": "WebPage",
+        "@id": absoluteUrl(`${pathname}#webpage`),
+        name: t.meta.title,
         url: absoluteUrl(pathname),
         inLanguage: locale,
-        publisher: { "@id": organizationId },
+        isPartOf: { "@id": websiteId },
+        about: { "@id": organizationId },
       },
       {
         "@type": "ItemList",
@@ -61,7 +76,7 @@ function homeJsonLd(t, locale) {
         itemListElement: projects.map((project, index) => ({
           "@type": "ListItem",
           position: index + 1,
-          item: { "@type": "CreativeWork", name: project.name, url: project.url, genre: project[locale].category, description: project[locale].description },
+          item: { "@type": "CreativeWork", name: project.name, url: absoluteUrl(casePaths[locale](project.slug)), genre: project[locale].category, description: project[locale].description },
         })),
       },
       {
@@ -128,9 +143,8 @@ function caseJsonLd(t, locale, project) {
         url: absoluteUrl(pathname),
         inLanguage: locale,
         genre: copy.category,
-        about: copy.sector,
+        about: { "@type": "Thing", name: project.name, url: project.url },
         image: absoluteUrl(`/public/brand/og-${project.slug}.jpg`),
-        sameAs: project.url,
         creator: { "@type": "Organization", "@id": absoluteUrl("/#organization"), name: site.name },
       },
     ],
@@ -153,7 +167,7 @@ export function CasePage({ t, locale, project, next, assets }) {
       assets={assets}
     >
       <SiteHeader t={t} locale={locale} base={home} alternates={alternates} />
-      <main id="main">
+      <main id="main" data-analytics-page="case_study_visit" data-analytics-slug={project.slug}>
         <CaseStudy t={t} locale={locale} project={project} next={next} />
       </main>
       <SiteFooter t={t} locale={locale} base={home} alternates={alternates} />
@@ -166,6 +180,7 @@ function serviceJsonLd(t, locale, page) {
   const home = site.localePaths[locale];
   const pathname = servicePaths[locale](page);
   const copy = page[locale];
+  const solution = industryPages.includes(page);
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -173,17 +188,17 @@ function serviceJsonLd(t, locale, page) {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: site.name, item: absoluteUrl(home) },
-          { "@type": "ListItem", position: 2, name: t.servicePage.breadcrumb, item: absoluteUrl(`${home}#services`) },
+          { "@type": "ListItem", position: 2, name: solution ? "Solutions" : t.servicePage.breadcrumb, item: absoluteUrl(directoryPaths[locale][solution ? "solutions" : "services"]) },
           { "@type": "ListItem", position: 3, name: copy.navLabel, item: absoluteUrl(pathname) },
         ],
       },
       {
         "@type": "Service",
+        "@id": absoluteUrl(`${pathname}#service`),
         name: copy.h1,
         serviceType: copy.navLabel,
         description: copy.metaDescription,
         url: absoluteUrl(pathname),
-        inLanguage: locale,
         provider: { "@type": "ProfessionalService", "@id": absoluteUrl("/#organization"), name: site.name },
         areaServed: site.areaServed.map((name) => ({ "@type": "Country", name })),
       },
@@ -215,12 +230,12 @@ export function ServicePage({ t, locale, page, assets }) {
       assets={assets}
     >
       <SiteHeader t={t} locale={locale} base={home} alternates={alternates} />
-      <main id="main">
+      <main id="main" data-analytics-page={industryPages.includes(page) ? "industry_page_visit" : "service_page_visit"} data-analytics-slug={page.id}>
         <ServiceContent t={t} locale={locale} page={page} />
-        <Contact t={t} locale={locale} />
+        <Contact t={t} locale={locale} page={page} />
       </main>
       <SiteFooter t={t} locale={locale} base={home} alternates={alternates} />
-      <WhatsAppFloat t={t} />
+      <WhatsAppFloat t={t} locale={locale} page={page} />
     </Document>
   );
 }

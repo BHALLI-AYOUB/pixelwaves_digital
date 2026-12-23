@@ -1,6 +1,6 @@
 import React from "react";
-import { servicePages, servicePaths } from "../data/services.mjs";
-import { site } from "../data/site.mjs";
+import { directoryPaths, servicePages, servicePaths } from "../data/services.mjs";
+import { site, whatsappFor } from "../data/site.mjs";
 import { Icon, Logo } from "./Brand.jsx";
 import { LangSwitch } from "./Header.jsx";
 
@@ -34,9 +34,12 @@ function Chips({ legend, name, options, required }) {
   );
 }
 
-export function Contact({ t, locale }) {
+export function Contact({ t, locale, page }) {
   const contact = t.contact;
   const form = contact.form;
+  const french = locale === "fr";
+  const budget = french ? "Budget estimatif (MAD)" : "Estimated budget (MAD)";
+  const whatsapp = whatsappFor(locale, page?.[locale].navLabel);
   // Everything the client script needs to validate, report and build the WhatsApp fallback.
   const messages = {
     errors: form.errors,
@@ -46,12 +49,12 @@ export function Contact({ t, locale }) {
     whatsappFallback: form.whatsappFallback,
     briefIntro: form.briefIntro,
     whatsapp: site.whatsapp,
-    labels: { nom: form.name, email: form.email, telephone: form.phone, projet: form.type, delai: form.timeline, message: form.message },
+    labels: { nom: form.name, email: form.email, telephone: form.phone, projet: form.type, delai: form.timeline, budget, message: form.message },
   };
 
   const channels = [
     { label: contact.channels.email, value: site.email, href: `mailto:${site.email}`, icon: "mail" },
-    { label: contact.channels.whatsapp, value: contact.channels.whatsappValue, href: site.whatsapp, icon: "whatsapp", external: true },
+    { label: contact.channels.whatsapp, value: contact.channels.whatsappValue, href: whatsapp, icon: "whatsapp", external: true },
     { label: contact.channels.phone, value: site.phoneDisplay, href: `tel:${site.phone}`, icon: "phone" },
     { label: contact.channels.location, value: contact.channels.locationValue },
   ];
@@ -118,7 +121,8 @@ export function Contact({ t, locale }) {
 
           <div className="form-card" data-reveal style={{ "--d": "120ms" }}>
             <h3 className="form-title">{form.title}</h3>
-            <form className="form-grid" action="/api/contact" method="post" noValidate data-contact-form data-messages={JSON.stringify(messages)}>
+            <p data-form-fallback>{french ? "Contactez-nous par email ou WhatsApp." : "Contact us by email or WhatsApp."}</p>
+            <form className="form-grid" action="/api/contact" method="post" hidden data-contact-form data-form-context={page?.id || "home"} data-messages={JSON.stringify(messages)}>
               <input type="hidden" name="source" value={`pixelwaves-website-${locale}`} />
               <div className="hp-field" aria-hidden="true">
                 <label htmlFor="f-company">Company</label>
@@ -149,6 +153,16 @@ export function Contact({ t, locale }) {
                   </select>
                 </Field>
               </div>
+
+              <Field id="f-budget" name="budget" label={budget} optional={form.optional}>
+                <select className="input" id="f-budget" name="budget" defaultValue="">
+                  <option value="">{french ? "Choisir une fourchette si connue" : "Select a range if known"}</option>
+                  <option value="< 10,000 MAD">&lt; 10 000 MAD</option>
+                  <option value="10,000–25,000 MAD">10 000–25 000 MAD</option>
+                  <option value="25,000–50,000 MAD">25 000–50 000 MAD</option>
+                  <option value="50,000+ MAD">50 000+ MAD</option>
+                </select>
+              </Field>
 
               <Chips legend={form.type} name="projet" options={form.typeOptions} required />
 
@@ -201,17 +215,20 @@ export function SiteFooter({ t, locale, base = "", showLang = true, alternates }
                   <a href={`${base}#${link.id}`}>{link.label}</a>
                 </li>
               ))}
+              <li><a href={directoryPaths[locale].solutions}>{locale === "fr" ? "Solutions par secteur" : "Solutions by industry"}</a></li>
+              <li><a href={directoryPaths[locale].blog}>Blog</a></li>
             </ul>
           </nav>
 
           <div>
             <p className="t-label footer-title">{footer.services}</p>
             <ul className="footer-links">
-              {servicePages.map((page) => (
+              {servicePages.slice(0, 5).map((page) => (
                 <li key={page.id}>
                   <a href={servicePaths[locale](page)}>{page[locale].navLabel}</a>
                 </li>
               ))}
+              <li><a href={directoryPaths[locale].services}>{locale === "fr" ? "Tous les services" : "All services"}</a></li>
             </ul>
           </div>
 
@@ -256,9 +273,9 @@ export function SiteFooter({ t, locale, base = "", showLang = true, alternates }
   );
 }
 
-export function WhatsAppFloat({ t }) {
+export function WhatsAppFloat({ t, locale, page }) {
   return (
-    <a className="wa-float" href={site.whatsapp} target="_blank" rel="noopener" aria-label={`${t.whatsappFloat} ${t.newTab}`}>
+    <a className="wa-float" href={whatsappFor(locale, page?.[locale].navLabel)} target="_blank" rel="noopener" aria-label={`${t.whatsappFloat} ${t.newTab}`}>
       <Icon name="whatsapp" />
     </a>
   );

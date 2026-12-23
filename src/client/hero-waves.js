@@ -1,13 +1,13 @@
 // Hero background: rows of small square "pixels" riding layered sine waves, drawn on a
 // canvas. Rows further back are smaller and dimmer, colour shifts violet → cyan across the
 // width, and the pointer lifts the wave a little. Pauses off screen and when the tab is
-// hidden; with reduced motion it draws a single still frame.
+// hidden; touch devices and visitors who prefer reduced motion see a still frame.
 
 const ROWS = 26;
 const VIOLET = [139, 92, 246];
 const CYAN = [56, 189, 248];
 
-export function initHeroWaves(canvas, { reduceMotion }) {
+export function initHeroWaves(canvas, { reduceMotion, finePointer }) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
@@ -15,6 +15,7 @@ export function initHeroWaves(canvas, { reduceMotion }) {
   let height = 0;
   let step = 12;
   let frame = 0;
+  let lastDraw = -Infinity;
   let running = false;
   let visible = true;
   let pointerX = 0;
@@ -70,20 +71,23 @@ export function initHeroWaves(canvas, { reduceMotion }) {
   }
 
   function loop(time) {
-    draw(time);
+    if (time - lastDraw >= 32) {
+      draw(time);
+      lastDraw = time;
+    }
     frame = requestAnimationFrame(loop);
   }
 
   function update() {
-    const shouldRun = visible && !document.hidden && !reduceMotion.matches;
+    const shouldRun = visible && !document.hidden && finePointer.matches && !reduceMotion.matches;
     if (shouldRun && !running) {
       running = true;
       frame = requestAnimationFrame(loop);
     } else if (!shouldRun && running) {
       running = false;
       cancelAnimationFrame(frame);
+      if (visible && !document.hidden) draw(8000);
     }
-    if (!shouldRun) draw(8000);
   }
 
   resize();
@@ -104,10 +108,11 @@ export function initHeroWaves(canvas, { reduceMotion }) {
   }
 
   const hero = canvas.closest("[data-hero]");
-  if (hero && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  if (hero) {
     hero.addEventListener(
       "pointermove",
       (event) => {
+        if (!finePointer.matches) return;
         const rect = canvas.getBoundingClientRect();
         pointerX = event.clientX - rect.left;
         pointerY = event.clientY - rect.top;
@@ -122,5 +127,6 @@ export function initHeroWaves(canvas, { reduceMotion }) {
 
   document.addEventListener("visibilitychange", update);
   reduceMotion.addEventListener("change", update);
+  finePointer.addEventListener("change", update);
   update();
 }

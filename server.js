@@ -40,6 +40,7 @@ function sendResponse(res, statusCode, body, headers = {}) {
 function sendJson(res, statusCode, payload) {
   sendResponse(res, statusCode, JSON.stringify(payload), {
     "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "no-store",
   });
 }
 
@@ -49,13 +50,22 @@ function resolvePath(urlPath) {
   const requestedPath = safePath === path.sep ? "index.html" : safePath.replace(/^[/\\]/, "");
   const absolutePath = path.resolve(rootDir, requestedPath);
 
-  if (!absolutePath.startsWith(rootDir)) {
+  if (!absolutePath.startsWith(`${rootDir}${path.sep}`)) {
     return null;
   }
 
   return absolutePath;
 }
 
+const pageDirectory = /^(?:\/fr|\/(?:fr\/)?(?:services|solutions|blog)|\/(?:work|fr\/projets|(?:fr\/)?(?:services|solutions|blog))\/[^/.]+)$/;
+const rootAssets = /^\/(?:index\.html|404\.html|mentions-legales\.html|confidentialite\.html|app\.js|styles\.css|favicon\.ico|robots\.txt|sitemap\.xml|site\.webmanifest)$/;
+
+function canonicalPath(pathname) {
+  if (pathname === "/index.html") return "/";
+  if (pathname.endsWith("/index.html") && pageDirectory.test(pathname.slice(0, -11))) return pathname.slice(0, -10);
+  if (pageDirectory.test(pathname)) return `${pathname}/`;
+  return pathname;
+}
 
 function getCacheControl(filePath, url) {
   const ext = path.extname(filePath).toLowerCase();
@@ -122,6 +132,8 @@ async function serveStaticFile(req, res) {
   }
 
   try {
+    const relative = "/" + path.relative(rootDir, absolutePath);
+    if (!rootAssets.test(relative) && !/^\/(?:public|fr|services|solutions|blog|work)(?:\/|$)/.test(relative)) throw new Error("File not public");
     const stats = await fsp.stat(absolutePath);
     const filePath = stats.isDirectory() ? path.join(absolutePath, "index.html") : absolutePath;
     const data = await fsp.readFile(filePath);
@@ -157,17 +169,27 @@ async function serveStaticFile(req, res) {
 const server = http.createServer(async (req, res) => {
   const pathname = (req.url || "/").split("?")[0];
 
-  if (req.method === "POST" && pathname === "/api/contact") {
-    await handleContactRequest(req, res);
+  if (pathname === "/api/contact") {
+    if (req.method === "POST") await handleContactRequest(req, res);
+    else {
+      res.setHeader("Allow", "POST");
+      sendJson(res, 405, { ok: false, reason: "method-not-allowed" });
+    }
     return;
   }
 
-  if (req.method === "GET" && pathname === "/fr") {
-    sendResponse(res, 301, "", { Location: "/fr/" });
+  const canonical = canonicalPath(pathname);
+  if ((req.method === "GET" || req.method === "HEAD") && canonical !== pathname) {
+    sendResponse(res, 308, "", { Location: canonical + (req.url || "").slice(pathname.length) });
     return;
   }
 
-  await serveStaticFile(req, res);
+  try {
+    await serveStaticFile(req, res);
+  } catch (error) {
+    if (!(error instanceof URIError)) throw error;
+    sendResponse(res, 400, "Bad request", { "Content-Type": "text/plain; charset=utf-8" });
+  }
 });
 
 server.listen(port, host, () => {

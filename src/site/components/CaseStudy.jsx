@@ -1,4 +1,6 @@
 import React from "react";
+import { caseDetails } from "../data/case-details.mjs";
+import { servicePages, servicePaths } from "../data/services.mjs";
 import { casePaths, site } from "../data/site.mjs";
 import { testimonials } from "../data/testimonials.mjs";
 import { BrowserFrame, hasShotImage, Icon, PhoneFrame, WorkImage, workImageColor } from "./Brand.jsx";
@@ -50,11 +52,11 @@ function CaseHero({ t, locale, project }) {
             </p>
             <h1 className="t-display case-hero-title">
               <span className="hero-line">
-                <span style={{ "--i": 0 }}>{project.name}</span>
+                <span>{project.name}</span>
               </span>
             </h1>
           </div>
-          <div className="case-hero-intro hero-in" style={{ "--d": "260ms" }}>
+          <div className="case-hero-intro">
             <p className="t-lead">{copy.description}</p>
             <div className="hero-actions">
               <a className="btn btn-primary" href={project.url} target="_blank" rel="noopener" data-glow data-track="visit_site" data-track-project={project.slug}>
@@ -71,7 +73,7 @@ function CaseHero({ t, locale, project }) {
           </div>
         </div>
 
-        <div className="case-hero-stage hero-in" style={{ "--d": "420ms" }}>
+        <div className="case-hero-stage">
           <span className="stage-glow" />
           <BrowserFrame
             project={project}
@@ -93,6 +95,8 @@ function CaseHero({ t, locale, project }) {
 function CaseOverview({ t, locale, project }) {
   const copy = project[locale];
   const cs = t.caseStudy;
+  const detail = caseDetails[project.slug];
+  const french = locale === "fr";
 
   return (
     <section className="section sheet theme-light case-overview" aria-labelledby="overview-title">
@@ -103,6 +107,17 @@ function CaseOverview({ t, locale, project }) {
             <h2 id="overview-title" className="case-overview-text">
               {copy.overview}
             </h2>
+            {detail && <div className="editorial-case-notes">
+              <h3>{french ? "Le défi" : "The challenge"}</h3>
+              <p>{detail[locale][0]}</p>
+              <h3>{french ? "Notre approche" : "Our approach"}</h3>
+              <p>{detail[locale][1]}</p>
+              <h3>{french ? "Services associés" : "Related services"}</h3>
+              <ul className="service-page-links">{detail.services.map((id) => {
+                const page = servicePages.find((service) => service.id === id);
+                return <li key={id}><a className="link-underline" href={servicePaths[locale](page)}>{page[locale].navLabel}</a></li>;
+              })}</ul>
+            </div>}
             <dl className="case-specs">
               <div>
                 <dt>{cs.categoryLabel}</dt>

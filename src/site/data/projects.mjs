@@ -18,8 +18,9 @@ export const projects = [
     ],
     shots: [
       { id: "catalogue", url: "https://elitegear.ma/pc-gamer", mobile: true, en: "Gaming PC catalogue with category filters", fr: "Catalogue PC gamer avec filtres par catégorie" },
-      { id: "product", url: "https://elitegear.ma/product/pc-gaming-setup-ryzen-7-9800x3d-rx-9070-xt-16gb-32gb-ddr5-6000-1tb-nvme-b650-wifi", mobile: true, en: "Product page with full specifications", fr: "Fiche produit avec caractéristiques complètes" },
+      { id: "product", url: "https://elitegear.ma/product/amd-ryzen-5-5500f-msi-a520m-a-pro-rtx-5060-8gb-16gb-ddr4-3600mhz-512gb-nvme", mobile: true, en: "Product page with full specifications", fr: "Fiche produit avec caractéristiques complètes" },
       { id: "components", url: "https://elitegear.ma/composants?type=cpu", en: "Components shop, filtered by processor", fr: "Boutique composants, filtrée par processeur" },
+      { id: "configurator", url: "https://elitegear.ma/configurateur-pc", mobile: true, en: "PC configurator for a custom build", fr: "Configurateur pour monter un PC sur mesure" },
     ],
     en: {
       category: "E-commerce",
@@ -33,6 +34,7 @@ export const projects = [
         "Product pages with full technical specifications",
         "Filters by price, availability and component type",
         "PC configurator to build a complete setup",
+        "Online appointments for PC assembly, maintenance and repairs",
         "Product comparison, wishlist and customer accounts",
         "French and English storefront with WhatsApp support",
       ],
@@ -50,6 +52,7 @@ export const projects = [
         "Fiches produits avec caractéristiques techniques complètes",
         "Filtres par prix, disponibilité et type de composant",
         "Configurateur pour composer un setup complet",
+        "Prise de rendez-vous en ligne pour le montage, l’entretien et la réparation de PC",
         "Comparateur, favoris et espace client",
         "Boutique en français et en anglais avec support WhatsApp",
       ],
@@ -211,53 +214,53 @@ export const projects = [
   },
   {
     slug: "ffastcar",
-    name: "FFastCar",
-    url: "https://abfastcar.com/",
-    domain: "abfastcar.com",
-    logo: { src: "https://abfastcar.com/images/logo-ab-fastcar-white.webp", background: "transparent" },
+    name: "AB Fast Car",
+    url: "https://abfastcarrental.com/",
+    domain: "abfastcarrental.com",
+    logo: { src: "https://abfastcarrental.com/assets/img/668da3a5.webp", background: "transparent" },
     facts: [
-      { value: "21", en: "vehicles with daily rates", fr: "véhicules avec tarifs journaliers" },
-      { value: "4", en: "languages: French, English, Arabic, Dutch", fr: "langues : français, anglais, arabe, néerlandais" },
+      { value: "6", en: "website languages", fr: "langues sur le site" },
+      { value: "2", en: "agencies in Marrakech and Rabat", fr: "agences à Marrakech et Rabat" },
       { value: "24/7", en: "service and assistance", fr: "service et assistance" },
     ],
     shots: [
-      { id: "fleet", url: "https://abfastcar.com/", scrollTo: "#fleet", nudge: { desktop: 170, mobile: 180 }, mobile: true, en: "Premium fleet showcase", fr: "Vitrine de la flotte premium" },
-      { id: "services", url: "https://abfastcar.com/", scrollTo: "#services", mobile: true, en: "Services and rental advantages", fr: "Services et avantages de location" },
-      { id: "contact", url: "https://abfastcar.com/", scrollTo: "#contact", en: "Contact and booking section", fr: "Section contact et réservation" },
+      { id: "fleet", url: "https://abfastcarrental.com/", scrollTo: "#fleet", mobile: true, en: "Premium fleet showcase", fr: "Vitrine de la flotte premium" },
+      { id: "services", url: "https://abfastcarrental.com/", scrollTo: "#services", mobile: true, en: "Services and rental advantages", fr: "Services et avantages de location" },
+      { id: "contact", url: "https://abfastcarrental.com/", scrollTo: "#devis", en: "Rental quote request", fr: "Demande de devis de location" },
     ],
     en: {
       category: "Web development",
       sector: "Car rental",
       description:
-        "A conversion-focused site for a car rental company in Marrakech — 21 vehicles with daily rates, from city cars to luxury SUVs, in four languages, with booking one tap away on WhatsApp.",
+        "A multilingual site for a Moroccan car rental company with a fleet showcase, a rental budget calculator and WhatsApp enquiries.",
       overview:
-        "AB Fast Car rents vehicles in Marrakech and delivers across Morocco. The site has one job: turn visitors into bookings — the fleet front and centre with a price on every car, and a call or WhatsApp message always one tap away.",
+        "AB Fast Car rents vehicles in Marrakech and Rabat and delivers across Morocco. Visitors can browse the fleet, estimate rental costs and request a quote from the agency.",
       features: [
-        "Fleet of 21 vehicles, from city cars to luxury SUVs, each with its daily rate",
-        "Vehicle cards with options, engine and category",
-        "Services: optional chauffeur, home delivery, recent cars, 24/7 assistance",
+        "Fleet showcase covering city cars and luxury SUVs",
+        "Rental budget calculator and online quote request",
+        "Vehicle delivery to airports, hotels and riads",
         "A booking guide and an FAQ",
-        "Contact section with map, opening hours and directions",
-        "Four languages and a currency switcher",
+        "Callback requests and WhatsApp contact",
+        "French, English, Dutch, German, Italian and Spanish",
       ],
-      tags: ["Next.js", "Vercel", "Fleet & pricing", "FR / EN / AR / NL"],
+      tags: ["Fleet showcase", "Rental calculator", "FR / EN / NL / DE / IT / ES"],
     },
     fr: {
       category: "Développement web",
       sector: "Location automobile",
       description:
-        "Un site orienté conversion pour une agence de location de voitures à Marrakech : 21 véhicules avec tarifs journaliers, de la citadine au SUV de luxe, en quatre langues, avec la réservation à un geste sur WhatsApp.",
+        "Un site multilingue pour un loueur de voitures au Maroc, avec une vitrine de la flotte, un simulateur de budget et un contact via WhatsApp.",
       overview:
-        "AB Fast Car loue des véhicules à Marrakech et livre partout au Maroc. Le site a une seule mission : transformer les visiteurs en réservations — la flotte au premier plan avec un prix sur chaque voiture, et un appel ou message WhatsApp toujours à un geste.",
+        "AB Fast Car loue des véhicules à Marrakech et à Rabat et livre partout au Maroc. Les visiteurs peuvent découvrir la flotte, estimer le coût d’une location et demander un devis à l’agence.",
       features: [
-        "Flotte de 21 véhicules, de la citadine au SUV de luxe, avec le tarif journalier",
-        "Fiches véhicules avec options, motorisation et catégorie",
-        "Services : chauffeur en option, livraison à domicile, voitures récentes, assistance 24h/24",
+        "Vitrine de la flotte, des citadines aux SUV de luxe",
+        "Simulateur de budget et demande de devis en ligne",
+        "Livraison de véhicules aux aéroports, hôtels et riads",
         "Guide de réservation et FAQ",
-        "Section contact avec carte, horaires et itinéraire",
-        "Quatre langues et sélecteur de devise",
+        "Demande de rappel et contact via WhatsApp",
+        "Français, anglais, néerlandais, allemand, italien et espagnol",
       ],
-      tags: ["Next.js", "Vercel", "Flotte & tarifs", "FR / EN / AR / NL"],
+      tags: ["Vitrine de la flotte", "Simulateur de location", "FR / EN / NL / DE / IT / ES"],
     },
   },
   {
@@ -415,8 +418,13 @@ export const projects = [
   },
 ];
 
-// Earlier builds without public screenshots, listed compactly under the showcase.
+// Projects without public screenshots, listed compactly under the showcase.
 export const moreProjects = [
+  {
+    name: "Wash Up",
+    en: { type: "Mobile app", stack: "At-home car washing" },
+    fr: { type: "Application mobile", stack: "Lavage auto à domicile" },
+  },
   {
     name: "VIAS Machine",
     url: "https://vias-machines.vercel.app/",
@@ -425,6 +433,7 @@ export const moreProjects = [
   },
   {
     name: "ERP Business Suite",
+    private: true,
     en: { type: "ERP application", stack: "Spring Boot · React" },
     fr: { type: "Application ERP", stack: "Spring Boot · React" },
   },

@@ -1,8 +1,10 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { articles, articlePaths } from "./data/articles.mjs";
+import { BlogPage, ArticlePage, DirectoryPage } from "./components/Editorial.jsx";
 import { legalPages } from "./data/legal.mjs";
 import { projects } from "./data/projects.mjs";
-import { serviceAlternates, servicePages, servicePaths } from "./data/services.mjs";
+import { directoryAlternates, directoryPaths, industryPages, serviceAlternates, servicePages } from "./data/services.mjs";
 import { absoluteUrl, caseAlternates, casePaths, site } from "./data/site.mjs";
 import en from "./i18n/en.mjs";
 import fr from "./i18n/fr.mjs";
@@ -16,37 +18,37 @@ function html(element) {
   return `<!doctype html>\n${banner}\n${renderToStaticMarkup(element)}\n`;
 }
 
-// Every page with its translations, so each sitemap entry lists its hreflang siblings.
-function sitemapEntries() {
-  const entries = Object.values(site.localePaths).map((url) => ({ url, alternates: site.localePaths }));
-  for (const page of servicePages) {
-    const alternates = serviceAlternates(page);
-    for (const url of Object.values(alternates)) entries.push({ url, alternates });
-  }
-  for (const project of projects) {
-    const alternates = caseAlternates(project.slug);
-    for (const url of Object.values(alternates)) entries.push({ url, alternates });
-  }
-  for (const page of legalPages) entries.push({ url: `/${page.path}` });
-  return entries;
+function bilingual(alternates, component, props = {}) {
+  return Object.entries(alternates).map(([locale, url]) => ({
+    url, alternates,
+    element: React.createElement(component, { ...props, locale, t: translations[locale] }),
+  }));
 }
 
-function sitemap() {
-  const lastmod = new Date().toISOString().slice(0, 10);
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${sitemapEntries()
-  .map(({ url, alternates }) => {
-    const links = alternates
-      ? Object.entries(alternates)
-          .map(([code, href]) => `\n    <xhtml:link rel="alternate" hreflang="${code}" href="${absoluteUrl(href)}" />`)
-          .join("")
-      : "";
-    return `  <url>\n    <loc>${absoluteUrl(url)}</loc>\n    <lastmod>${lastmod}</lastmod>${links}\n  </url>`;
-  })
-  .join("\n")}
-</urlset>
-`;
+function escapeXml(value) {
+  return String(value).replace(/[<>&"']/g, (character) => ({
+    "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&apos;",
+  })[character]);
+}
+
+function sitemap(entries) {
+  const urlElements = entries.map(({ url, alternates, date }) => {
+    const links = alternates ? Object.entries({ ...alternates, "x-default": alternates.en }).map(([language, href]) =>
+      `    <xhtml:link rel="alternate" hreflang="${language}" href="${escapeXml(absoluteUrl(href))}" />`
+    ) : [];
+    return ["  <url>", `    <loc>${escapeXml(absoluteUrl(url))}</loc>`, ...(date ? [`    <lastmod>${date}</lastmod>`] : []), ...links, "  </url>"].join("\n");
+  });
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urlElements.join("\n") + "\n</urlset>\n";
+}
+
+function rss(locale) {
+  const link = absoluteUrl(directoryPaths[locale].blog);
+  const entries = articles.map((article) => {
+    const { title, description } = article[locale];
+    const url = escapeXml(absoluteUrl(articlePaths(article)[locale]));
+    return `<item><title>${escapeXml(title)}</title><link>${url}</link><guid>${url}</guid><description>${escapeXml(description)}</description><pubDate>${new Date(article.published).toUTCString()}</pubDate></item>`;
+  });
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${site.name} · Blog</title><link>${link}</link><atom:link href="${link}rss.xml" rel="self" type="application/rss+xml" /><description>${locale === "fr" ? "Guides pour les projets digitaux." : "Guides for digital projects."}</description><language>${locale}</language>\n${entries.join("\n")}\n</channel></rss>\n`;
 }
 
 function manifest() {
@@ -70,25 +72,23 @@ function manifest() {
 }
 
 export function renderPages({ assets }) {
+  const routes = [
+    ...bilingual(site.localePaths, HomePage),
+    ...["services", "solutions"].flatMap((directory) => bilingual(directoryAlternates(directory), DirectoryPage, { directory })),
+    ...bilingual(directoryAlternates("blog"), BlogPage),
+    ...[...servicePages, ...industryPages].flatMap((page) => bilingual(serviceAlternates(page), ServicePage, { page })),
+    ...projects.flatMap((project, index) => bilingual(caseAlternates(project.slug), CasePage, { project, next: projects[(index + 1) % projects.length] })),
+    ...articles.flatMap((article) => bilingual(articlePaths(article), ArticlePage, { article }).map((route) => ({ ...route, date: article.updated || article.published }))),
+    ...legalPages.map((page) => ({ url: `/${page.path}`, element: <LegalPage t={fr} page={page} /> })),
+  ];
   return [
-    { path: "index.html", content: html(<HomePage t={en} locale="en" assets={assets} />) },
-    { path: "fr/index.html", content: html(<HomePage t={fr} locale="fr" assets={assets} />) },
-    ...servicePages.flatMap((page) =>
-      Object.keys(translations).map((locale) => ({
-        path: `${servicePaths[locale](page).slice(1)}index.html`,
-        content: html(<ServicePage t={translations[locale]} locale={locale} page={page} assets={assets} />),
-      })),
-    ),
-    ...projects.flatMap((project, index) => {
-      const next = projects[(index + 1) % projects.length];
-      return Object.keys(translations).map((locale) => ({
-        path: `${casePaths[locale](project.slug).slice(1)}index.html`,
-        content: html(<CasePage t={translations[locale]} locale={locale} project={project} next={next} assets={assets} />),
-      }));
-    }),
-    ...legalPages.map((page) => ({ path: page.path, content: html(<LegalPage t={fr} page={page} assets={assets} />) })),
+    ...routes.map(({ url, element }) => ({
+      path: url.slice(1) + (url.endsWith("/") ? "index.html" : ""),
+      content: html(React.cloneElement(element, { assets })),
+    })),
+    ...Object.keys(translations).map((locale) => ({ path: `${directoryPaths[locale].blog.slice(1)}rss.xml`, content: rss(locale) })),
     { path: "404.html", content: html(<NotFoundPage t={en} fr={fr} assets={assets} />) },
-    { path: "sitemap.xml", content: sitemap() },
+    { path: "sitemap.xml", content: sitemap(routes) },
     { path: "robots.txt", content: `User-agent: *\nAllow: /\nSitemap: ${absoluteUrl("/sitemap.xml")}\n` },
     { path: "site.webmanifest", content: manifest() },
   ];

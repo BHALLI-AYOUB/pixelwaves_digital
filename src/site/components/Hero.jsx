@@ -17,7 +17,7 @@ function Marquee({ t, locale }) {
             <a className="client-logo" href={casePaths[locale](project.slug)} tabIndex={hidden ? -1 : undefined} data-track="case_open" data-track-project={project.slug}>
               <picture>
                 <source type="image/webp" srcSet={`/public/clients/${project.slug}.webp`} />
-                <img src={`/public/clients/${project.slug}.png`} width={size.width} height={size.height} alt={project.logo.withName ? "" : project.name} decoding="async" fetchPriority="low" />
+                <img src={`/public/clients/${project.slug}.png`} width={size.width} height={size.height} alt={project.logo.withName ? "" : project.name} loading="lazy" decoding="async" fetchPriority="low" />
               </picture>
               {project.logo.withName && <span className="client-logo-name">{project.name}</span>}
             </a>
@@ -67,14 +67,13 @@ export function Hero({ t, locale }) {
           {hero.kicker}
         </p>
 
-        <h1 className="hero-title t-display">
-          <span className="sr-only">{hero.srTitle}</span>
+        <h1 className="hero-title t-display" aria-label={hero.srTitle}>
           <span aria-hidden="true">
             <span className="hero-line">
-              <span style={{ "--i": 0 }}>{hero.titleStart}</span>
+              <span>{hero.titleStart}</span>
             </span>
             <span className="hero-line">
-              <span style={{ "--i": 1 }}>
+              <span>
                 <span className="rotator">
                   <span className="rotator-track">
                     {words.map((word, index) => (
@@ -87,13 +86,13 @@ export function Hero({ t, locale }) {
               </span>
             </span>
             <span className="hero-line">
-              <span style={{ "--i": 2 }}>{hero.titleEnd}</span>
+              <span>{hero.titleEnd}</span>
             </span>
           </span>
         </h1>
 
         <div className="hero-foot">
-          <div className="hero-copy hero-in" style={{ "--d": "380ms" }}>
+          <div className="hero-copy">
             <p className="t-lead">{hero.lead}</p>
             <div className="hero-actions">
               <a className="btn btn-primary" href="#contact" data-glow>

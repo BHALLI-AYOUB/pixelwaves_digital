@@ -1,7 +1,7 @@
 import React from "react";
 import { projects } from "../data/projects.mjs";
-import { servicePages, servicePaths } from "../data/services.mjs";
-import { casePaths, site } from "../data/site.mjs";
+import { directoryPaths, industryPages, servicePages, servicePaths } from "../data/services.mjs";
+import { casePaths, site, whatsappFor } from "../data/site.mjs";
 import { Icon, WorkImage, workImageColor } from "./Brand.jsx";
 import { Faq, Process } from "./Services.jsx";
 
@@ -18,6 +18,7 @@ function ServiceHero({ t, locale, page }) {
   const copy = page[locale];
   const sp = t.servicePage;
   const home = site.localePaths[locale];
+  const solution = industryPages.includes(page);
 
   return (
     <section className="case-hero service-hero theme-dark" data-hero>
@@ -32,7 +33,7 @@ function ServiceHero({ t, locale, page }) {
               <a href={home}>{site.shortName}</a>
             </li>
             <li>
-              <a href={`${home}#services`}>{sp.breadcrumb}</a>
+              <a href={directoryPaths[locale][solution ? "solutions" : "services"]}>{solution ? "Solutions" : sp.breadcrumb}</a>
             </li>
             <li aria-current="page">{copy.navLabel}</li>
           </ol>
@@ -45,11 +46,11 @@ function ServiceHero({ t, locale, page }) {
             </p>
             <h1 className="t-display case-hero-title service-hero-title">
               <span className="hero-line">
-                <span style={{ "--i": 0 }}>{copy.h1}</span>
+                <span>{copy.h1}</span>
               </span>
             </h1>
           </div>
-          <div className="case-hero-intro hero-in" style={{ "--d": "260ms" }}>
+          <div className="case-hero-intro">
             <p className="t-lead">{copy.lead}</p>
             <div className="hero-actions">
               <a className="btn btn-primary" href="#contact" data-service={page.formValue[locale]} data-glow data-track="cta_start_project" data-track-project={page.id}>
@@ -58,8 +59,8 @@ function ServiceHero({ t, locale, page }) {
                   <Icon name="arrowRight" className="h-4 w-4" />
                 </span>
               </a>
-              <a className="btn btn-ghost" href="#work">
-                {sp.work}
+              <a className="btn btn-ghost" href={whatsappFor(locale, copy.navLabel)} target="_blank" rel="noopener" data-track-from={page.id}>
+                WhatsApp<span className="sr-only"> {t.newTab}</span>
               </a>
             </div>
           </div>
@@ -82,7 +83,7 @@ function ServiceIncluded({ t, locale, page }) {
             <h2 id="included-title" className="case-overview-text">
               {copy.intro}
             </h2>
-            <dl className="case-specs">
+            {copy.stack.length > 0 && <dl className="case-specs">
               <div>
                 <dt>{sp.stackLabel}</dt>
                 <dd>
@@ -95,7 +96,7 @@ function ServiceIncluded({ t, locale, page }) {
                   </ul>
                 </dd>
               </div>
-            </dl>
+            </dl>}
           </div>
 
           <div>
@@ -118,6 +119,7 @@ function ServiceIncluded({ t, locale, page }) {
 function ServiceWork({ t, locale, page }) {
   const sp = t.servicePage;
   const shown = page.projects.map((slug) => projects.find((project) => project.slug === slug)).filter(Boolean);
+  if (shown.length === 0) return null;
 
   return (
     <section id="work" className="section sheet theme-dark case-next" aria-labelledby="work-title">
@@ -126,6 +128,7 @@ function ServiceWork({ t, locale, page }) {
         <h2 id="work-title" className="t-h2 case-section-title">
           {sp.proofTitle}
         </h2>
+        {page[locale].example && <p className="t-lead">{page[locale].example}</p>}
         <div className="service-work">
           {shown.map((project) => (
             <a key={project.slug} className="next-card" href={casePaths[locale](project.slug)} data-track="case_open" data-track-project={project.slug}>
@@ -149,7 +152,9 @@ function ServiceWork({ t, locale, page }) {
 }
 
 function ServiceRelated({ t, locale, page }) {
-  const others = servicePages.filter((other) => other.id !== page.id);
+  const others = page.related?.length
+    ? page.related.map((id) => servicePages.find((service) => service.id === id))
+    : servicePages.filter((other) => other.id !== page.id).slice(0, 4);
 
   return (
     <nav className="section sheet theme-mist service-related" aria-labelledby="related-title">
