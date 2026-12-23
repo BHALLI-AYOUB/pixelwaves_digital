@@ -40,16 +40,14 @@ export function Contact({ t, locale, page }) {
   const french = locale === "fr";
   const budget = french ? "Budget estimatif (MAD)" : "Estimated budget (MAD)";
   const whatsapp = whatsappFor(locale, page?.[locale].navLabel);
-  // Everything the client script needs to validate, report and build the WhatsApp fallback.
   const messages = {
     errors: form.errors,
-    success: form.success,
-    failure: form.failure,
-    sending: form.sending,
-    whatsappFallback: form.whatsappFallback,
+    handoff: form.handoff,
+    openWhatsApp: form.openWhatsApp,
     briefIntro: form.briefIntro,
+    briefClosing: form.briefClosing,
     whatsapp: site.whatsapp,
-    labels: { nom: form.name, email: form.email, telephone: form.phone, projet: form.type, delai: form.timeline, budget, message: form.message },
+    labels: { nom: french ? "Nom" : "Name", email: form.email, telephone: form.phone, projet: french ? "Type de projet" : "Project type", delai: form.timeline, budget, message: french ? "Description du projet" : "Project description" },
   };
 
   const channels = [
@@ -122,13 +120,7 @@ export function Contact({ t, locale, page }) {
           <div className="form-card" data-reveal style={{ "--d": "120ms" }}>
             <h3 className="form-title">{form.title}</h3>
             <p data-form-fallback>{french ? "Contactez-nous par email ou WhatsApp." : "Contact us by email or WhatsApp."}</p>
-            <form className="form-grid" action="/api/contact" method="post" hidden data-contact-form data-form-context={page?.id || "home"} data-messages={JSON.stringify(messages)}>
-              <input type="hidden" name="source" value={`pixelwaves-website-${locale}`} />
-              <div className="hp-field" aria-hidden="true">
-                <label htmlFor="f-company">Company</label>
-                <input id="f-company" type="text" name="company" tabIndex={-1} autoComplete="off" />
-              </div>
-
+            <form className="form-grid" method="post" hidden data-contact-form data-form-context={page?.id || "home"} data-messages={JSON.stringify(messages)}>
               <div className="form-row">
                 <Field id="f-nom" name="nom" label={form.name} error>
                   <input className="input" id="f-nom" name="nom" type="text" autoComplete="name" required />
@@ -176,8 +168,8 @@ export function Contact({ t, locale, page }) {
                 <p className="form-note">
                   {form.privacy} <a href="/confidentialite.html">{form.privacyLink}</a>.
                 </p>
-                <button className="btn btn-primary" type="submit" data-glow data-submit>
-                  <span data-submit-label>{form.submit}</span>
+                <button className="btn btn-primary" type="submit" data-glow>
+                  <span>{form.submit}</span>
                   <span className="btn-icon">
                     <Icon name="arrowRight" className="h-4 w-4" />
                   </span>

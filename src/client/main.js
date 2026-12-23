@@ -1,6 +1,6 @@
 // Progressive enhancement for the static pages: navigation, scroll reveals,
 // pointer glows, light parallax and the contact form. Everything works without it.
-import { track } from "./analytics.js";
+import "./analytics.js";
 import { initHeroWaves } from "./hero-waves.js";
 
 const root = document.documentElement;
@@ -220,12 +220,8 @@ if (form) {
   form.noValidate = true;
   const messages = JSON.parse(form.dataset.messages);
   const status = form.querySelector("[data-form-status]");
-  const submit = form.querySelector("[data-submit]");
-  const submitLabel = form.querySelector("[data-submit-label]");
-  const defaultLabel = submitLabel.textContent;
   const requiredFields = ["nom", "email", "projet", "message"];
   const context = form.dataset.formContext;
-  let submitting = false;
 
   const controlsFor = (name) => {
     const field = form.elements[name];
@@ -259,31 +255,30 @@ if (form) {
     return errors;
   };
 
-  const showStatus = (type, text, whatsappHref) => {
-    status.className = `form-status is-${type}`;
-    status.textContent = text;
-    if (whatsappHref) {
-      const link = document.createElement("a");
-      link.dataset.trackFrom = "form_fallback";
-      link.href = whatsappHref;
-      link.target = "_blank";
-      link.rel = "noopener";
-      link.textContent = messages.whatsappFallback;
-      status.append(link);
-    }
-  };
-
-  const whatsappBrief = (data) => {
-    const lines = [messages.briefIntro, ""];
+  const openBrief = (data) => {
+    const details = [];
     for (const [key, label] of Object.entries(messages.labels)) {
-      if (data[key]) lines.push(`${label}: ${data[key]}`);
+      if (data[key]) details.push(key === "message" ? `${label}:\n${data[key]}` : `${label}: ${data[key]}`);
     }
-    return `${messages.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`;
+    const url = new URL(messages.whatsapp);
+    url.searchParams.set("text", [messages.briefIntro, details.join("\n"), messages.briefClosing].join("\n\n"));
+
+    const link = document.createElement("a");
+    link.href = url.href;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.dataset.track = "project_brief_whatsapp_redirect";
+    link.dataset.trackProject = context;
+    link.textContent = messages.openWhatsApp;
+    status.className = "form-status is-handoff";
+    status.replaceChildren(messages.handoff, link);
+    link.click();
   };
 
   const clearOnEdit = (event) => {
     const { name } = event.target;
     if (requiredFields.includes(name) && event.target.getAttribute("aria-invalid") === "true") setError(name, "");
+    if (status.querySelector("a")) status.replaceChildren();
   };
   form.addEventListener("input", clearOnEdit);
   form.addEventListener("change", clearOnEdit);
@@ -296,51 +291,26 @@ if (form) {
     if (option) {
       option.checked = true;
       setError("projet", "");
+      if (status.querySelector("a")) status.replaceChildren();
     }
   });
 
-  form.addEventListener("submit", async (event) => {
+  form.addEventListener("submit", (event) => {
     event.preventDefault();
-    if (submitting) return;
-    const data = { nom: "", email: "", projet: "", message: "", ...Object.fromEntries(new FormData(form)) };
+    const fields = new FormData(form);
+    const data = Object.fromEntries(Object.keys(messages.labels).map((key) => [key, (fields.get(key) || "").trim()]));
     const errors = validate(data);
     requiredFields.forEach((name) => setError(name, errors[name]));
 
     const invalid = requiredFields.filter((name) => errors[name]);
     if (invalid.length) {
-      showStatus("error", messages.errors.summary);
+      status.className = "form-status is-error";
+      status.textContent = messages.errors.summary;
       controlsFor(invalid[0])[0].focus();
       return;
     }
 
-    submitting = true;
-    submit.disabled = true;
-    form.setAttribute("aria-busy", "true");
-    submitLabel.textContent = messages.sending;
-    status.className = "form-status";
-    status.textContent = "";
-
-    track("contact_form_submission", { context });
-    try {
-      const response = await fetch(form.action, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      const payload = await response.json().catch(() => ({}));
-      if (!response.ok || !payload.ok) throw new Error(payload.reason || `HTTP ${response.status}`);
-      form.reset();
-      showStatus("success", messages.success);
-      if (payload.delivered === true) track("lead_submission_success", { context });
-    } catch {
-      showStatus("error", messages.failure, whatsappBrief(data));
-      track("lead_submission_failed", { context });
-    } finally {
-      submitting = false;
-      submit.disabled = false;
-      form.removeAttribute("aria-busy");
-      submitLabel.textContent = defaultLabel;
-    }
+    openBrief(data);
   });
   form.hidden = false;
   form.parentElement.querySelector("[data-form-fallback]").hidden = true;

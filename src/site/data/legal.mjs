@@ -75,19 +75,19 @@ export const legalPages = [
       {
         heading: "Données collectées",
         body: [
-          "Le formulaire de contact recueille le nom, l’adresse email, le téléphone (facultatif), le type de projet, le délai souhaité, la fourchette de budget (facultative) et le message.",
+          "Le formulaire prépare dans votre navigateur un brouillon avec votre nom, votre adresse email, le type de projet et votre message. Le téléphone, le délai et le budget sont facultatifs.",
         ],
       },
       {
         heading: "Finalité et destinataires",
         body: [
-          `Ces données servent uniquement à répondre à votre demande et à préparer une proposition. Elles sont transmises à ${site.name} par email et messagerie sécurisée, ne sont jamais vendues ni partagées à des fins publicitaires, et un email de confirmation peut vous être envoyé.`,
+          `Lorsque vous ouvrez WhatsApp, vos informations sont transmises à WhatsApp pour préremplir la conversation. ${site.name} reçoit votre brief lorsque vous envoyez le message dans WhatsApp. Nous utilisons ces informations pour répondre à votre demande et préparer une proposition.`,
         ],
       },
       {
         heading: "Mesure d'audience",
         body: [
-          "Nous utilisons Umami Cloud pour mesurer l’audience sans cookies. Les statistiques portent sur les pages consultées, la provenance du trafic, les interactions avec les projets et les liens de contact, ainsi que les performances de chargement. Le contenu du formulaire reste séparé de ces statistiques.",
+          "Nous utilisons Umami Cloud pour mesurer l’audience sans cookies. Les statistiques portent sur les pages consultées, la provenance du trafic, les interactions avec les projets et les liens de contact, ainsi que les performances de chargement. Umami enregistre l’ouverture de WhatsApp depuis le brief et le contexte de la page. Les champs du formulaire et le texte du brouillon ne sont pas transmis à Umami.",
         ],
       },
       {

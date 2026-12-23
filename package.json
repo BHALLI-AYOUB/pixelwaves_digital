@@ -19,13 +19,11 @@
     "optimize:images": "node scripts/optimize-images.mjs",
     "brand:assets": "node scripts/brand-assets.mjs",
     "blog:images": "node scripts/article-images.mjs",
-    "test:contact": "node --env-file-if-exists=.env scripts/test-contact.mjs",
     "client:logos": "node scripts/client-logos.mjs"
   },
   "dependencies": {
     "concurrently": "^9.2.1",
     "esbuild": "^0.28.0",
-    "nodemailer": "^8.0.5",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "sharp": "^0.34.5",

@@ -308,7 +308,7 @@ export const servicePages = [
         },
         {
           q: "How do we start a platform project?",
-          a: "Send us a brief through the form or WhatsApp. We reply within 24 hours with our questions, then define the scope, priorities and estimate together.",
+          a: "Use the form to prepare your brief, then send it to us in WhatsApp. We reply within 24 hours with our questions, then define the scope, priorities and estimate together.",
         },
       ],
     },
@@ -349,7 +349,7 @@ export const servicePages = [
         },
         {
           q: "Comment démarrer un projet de plateforme ?",
-          a: "Envoyez-nous un brief via le formulaire ou WhatsApp. Nous répondons sous 24 h avec nos questions, puis nous définissons ensemble le périmètre, les priorités et l'estimation.",
+          a: "Préparez votre brief avec le formulaire, puis envoyez-le dans WhatsApp. Nous répondons sous 24 h avec nos questions, puis nous définissons ensemble le périmètre, les priorités et l'estimation.",
         },
       ],
     },

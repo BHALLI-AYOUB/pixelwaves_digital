@@ -91,6 +91,16 @@ test("production output does not package source or contact credentials", async (
   assert.ok(notFound.includes('content="noindex"') && !notFound.includes('id="analytics-config"'));
 });
 
+test("both project brief forms are wired to the direct WhatsApp handoff", async () => {
+  for (const [route, label] of [["/", "Send via WhatsApp"], ["/fr/", "Envoyer via WhatsApp"]]) {
+    const html = await fs.readFile(pageFile(route), "utf8");
+    assert.match(html, /<form[^>]*data-contact-form/);
+    assert.ok(html.includes(label));
+    assert.ok(html.includes("https://wa.me/212776356930"));
+    assert.ok(!html.includes("/api/contact"));
+  }
+});
+
 if (process.env.TEST_ORIGIN) {
   test("HTTP crawl checks every canonical, linked page, asset and page fragment", async () => {
     const base = process.env.TEST_ORIGIN;
@@ -127,15 +137,8 @@ if (process.env.TEST_ORIGIN) {
     assert.ok((await missing.text()).includes('content="noindex"'));
   });
 
-  test("contact endpoint rejects invalid input and never counts a honeypot as delivered", async () => {
-    const endpoint = process.env.TEST_ORIGIN + "/api/contact";
-    const send = (body) => fetch(endpoint, {
-      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
-    });
-    const invalid = await send({});
-    assert.equal(invalid.status, 400);
-    assert.equal((await invalid.json()).ok, false);
-    const honeypot = await send({ company: "automatic-test" });
-    assert.deepEqual(await honeypot.json(), { ok: true, delivered: false });
+  test("the former project brief delivery endpoint is retired", async () => {
+    const result = await fetch(process.env.TEST_ORIGIN + "/api/contact", { method: "POST" });
+    assert.equal(result.status, 404);
   });
 }

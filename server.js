@@ -1,15 +1,11 @@
 const http = require("http");
-const fs = require("fs");
 const fsp = require("fs/promises");
 const path = require("path");
 const zlib = require("zlib");
-const { configuredChannels, handleBrief } = require("./lib/contact");
 
 const host = "127.0.0.1";
 const port = Number(process.env.PORT) || 3000;
 const rootDir = __dirname;
-const dataDir = path.join(rootDir, "data");
-const submissionsFile = path.join(dataDir, "contact-submissions.jsonl");
 
 const contentTypes = {
   ".css": "text/css; charset=utf-8",
@@ -35,13 +31,6 @@ const compressibleTypes = [".css", ".html", ".js", ".json", ".svg", ".txt", ".we
 function sendResponse(res, statusCode, body, headers = {}) {
   res.writeHead(statusCode, headers);
   res.end(body);
-}
-
-function sendJson(res, statusCode, payload) {
-  sendResponse(res, statusCode, JSON.stringify(payload), {
-    "Content-Type": "application/json; charset=utf-8",
-    "Cache-Control": "no-store",
-  });
 }
 
 function resolvePath(urlPath) {
@@ -77,48 +66,6 @@ function getCacheControl(filePath, url) {
     return "public, max-age=604800, stale-while-revalidate=2592000";
   }
   return "public, max-age=3600";
-}
-
-function parseJsonBody(req) {
-  return new Promise((resolve, reject) => {
-    let raw = "";
-
-    req.on("data", (chunk) => {
-      raw += chunk;
-      if (raw.length > 50_000) {
-        reject(new Error("Payload too large"));
-        req.destroy();
-      }
-    });
-
-    req.on("end", () => {
-      try {
-        resolve(raw ? JSON.parse(raw) : {});
-      } catch (error) {
-        reject(new Error("Invalid JSON payload"));
-      }
-    });
-
-    req.on("error", reject);
-  });
-}
-
-// Locally every brief is also kept in data/contact-submissions.jsonl, so development
-// works without credentials. Production (Vercel) has no writable disk: it relies on
-// the channels configured in the environment, and reports failure when none exist.
-async function handleContactRequest(req, res) {
-  try {
-    const payload = await parseJsonBody(req);
-    const { status, body } = await handleBrief(payload, {
-      ip: req.socket.remoteAddress,
-      userAgent: req.headers["user-agent"],
-      storeFile: submissionsFile,
-    });
-    sendJson(res, status, body);
-  } catch (error) {
-    console.error("[contact] request failed:", error);
-    sendJson(res, 400, { ok: false, reason: "invalid" });
-  }
 }
 
 async function serveStaticFile(req, res) {
@@ -169,15 +116,6 @@ async function serveStaticFile(req, res) {
 const server = http.createServer(async (req, res) => {
   const pathname = (req.url || "/").split("?")[0];
 
-  if (pathname === "/api/contact") {
-    if (req.method === "POST") await handleContactRequest(req, res);
-    else {
-      res.setHeader("Allow", "POST");
-      sendJson(res, 405, { ok: false, reason: "method-not-allowed" });
-    }
-    return;
-  }
-
   const canonical = canonicalPath(pathname);
   if ((req.method === "GET" || req.method === "HEAD") && canonical !== pathname) {
     sendResponse(res, 308, "", { Location: canonical + (req.url || "").slice(pathname.length) });
@@ -194,5 +132,4 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(port, host, () => {
   console.log(`PixelWaves Digital is running at http://${host}:${port}`);
-  console.log(`Contact briefs go to: ${configuredChannels({ storeFile: submissionsFile }).join(", ")}`);
 });
