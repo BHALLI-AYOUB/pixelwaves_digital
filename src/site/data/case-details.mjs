@@ -1,4 +1,9 @@
 // Challenges and approaches drawn from the published project features.
+//
+// Optional `results`: measured outcomes, shown in a "Results" block on the case study.
+// Add one only with a source the client agreed to publish (analytics export, Search
+// Console, PageSpeed report…), never an estimate:
+//   results: [{ value: "0.9 s", en: "mobile LCP after launch", fr: "LCP mobile après lancement", source: "PageSpeed Insights, 2027-01-15" }]
 export const caseDetails = {
   elitegear: {
     services: ["ecommerce", "design", "seo"],

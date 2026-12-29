@@ -3,6 +3,11 @@ import { projects } from "../data/projects.mjs";
 import { directoryPaths, industryPages, servicePages, servicePaths } from "../data/services.mjs";
 import { casePaths, site, whatsappFor } from "../data/site.mjs";
 import { Icon, WorkImage, workImageColor } from "./Brand.jsx";
+import { articlePaths, articles } from "../data/articles.mjs";
+import { serviceExtras } from "../data/service-extras.mjs";
+import { testimonialsFor } from "../data/testimonials.mjs";
+import { PlanCta } from "./Growth.jsx";
+import { Quote } from "./Work.jsx";
 import { Faq, Process } from "./Services.jsx";
 
 function SectionLabel({ children }) {
@@ -70,6 +75,51 @@ function ServiceHero({ t, locale, page }) {
   );
 }
 
+// Business benefits and the industries where the service applies (service pages only).
+function ServiceValue({ locale, page }) {
+  const extra = serviceExtras[page.id];
+  if (!extra) return null;
+  const french = locale === "fr";
+  const cases = extra.useCases.map((id) => industryPages.find((industry) => industry.id === id)).filter(Boolean);
+  return (
+    <section className="section sheet theme-mist service-value" aria-labelledby="value-title">
+      <div className="shell">
+        <SectionLabel>{french ? "Ce que vous y gagnez" : "What it changes for you"}</SectionLabel>
+        <h2 id="value-title" className="t-h2 case-section-title">
+          {french ? "Les bénéfices pour votre activité." : "The benefits for your business."}
+        </h2>
+        <ol className="area-grid area-grid--3">
+          {extra.benefits.map((benefit, index) => {
+            const [title, text] = benefit[locale];
+            return (
+              <li key={title} className="area-card" data-reveal style={{ "--d": `${index * 70}ms` }}>
+                <span className="case-feature-num">{String(index + 1).padStart(2, "0")}</span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            );
+          })}
+        </ol>
+        {cases.length > 0 && (
+          <div className="service-cases">
+            <p className="t-label">{french ? "Cas d’usage par secteur" : "Use cases by industry"}</p>
+            <ul className="service-related-list">
+              {cases.map((industry) => (
+                <li key={industry.id}>
+                  <a href={servicePaths[locale](industry)}>
+                    {industry[locale].navLabel}
+                    <Icon name="arrowUpRight" className="h-5 w-5" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
 function ServiceIncluded({ t, locale, page }) {
   const copy = page[locale];
   const sp = t.servicePage;
@@ -129,6 +179,9 @@ function ServiceWork({ t, locale, page }) {
           {sp.proofTitle}
         </h2>
         {page[locale].example && <p className="t-lead">{page[locale].example}</p>}
+        {testimonialsFor({ service: page.id, projects: page.projects }).map((testimonial) => (
+          <Quote key={testimonial.project} testimonial={testimonial} locale={locale} className="quote quote--case" />
+        ))}
         <div className="service-work">
           {shown.map((project) => (
             <a key={project.slug} className="next-card" href={casePaths[locale](project.slug)} data-track="case_open" data-track-project={project.slug}>
@@ -155,6 +208,10 @@ function ServiceRelated({ t, locale, page }) {
   const others = page.related?.length
     ? page.related.map((id) => servicePages.find((service) => service.id === id))
     : servicePages.filter((other) => other.id !== page.id).slice(0, 4);
+  // Guides about this service (or, for an industry page, about its related services).
+  const topics = [page.id, ...(industryPages.includes(page) ? page.related || [] : [])];
+  const guides = articles.filter((article) => topics.includes(article.service)).slice(0, 3);
+  const french = locale === "fr";
 
   return (
     <nav className="section sheet theme-mist service-related" aria-labelledby="related-title">
@@ -172,6 +229,24 @@ function ServiceRelated({ t, locale, page }) {
             </li>
           ))}
         </ul>
+        {guides.length > 0 && (
+          <>
+            <div className="section-label service-guides-label">
+              <span className="bar" aria-hidden="true" />
+              <p className="t-label">{french ? "Guides associés" : "Related guides"}</p>
+            </div>
+            <ul className="service-related-list">
+              {guides.map((article) => (
+                <li key={article.id}>
+                  <a href={articlePaths(article)[locale]}>
+                    {article[locale].title}
+                    <Icon name="arrowUpRight" className="h-5 w-5" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </div>
     </nav>
   );
@@ -184,8 +259,10 @@ export function ServiceContent({ t, locale, page }) {
   return (
     <>
       <ServiceHero t={t} locale={locale} page={page} />
+      <ServiceValue locale={locale} page={page} />
       <ServiceIncluded t={t} locale={locale} page={page} />
       <ServiceWork t={t} locale={locale} page={page} />
+      <PlanCta locale={locale} serviceId={page.id} context={page.id} />
       <Process t={t} />
       <Faq t={faqT} />
       <ServiceRelated t={t} locale={locale} page={page} />

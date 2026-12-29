@@ -102,7 +102,8 @@ export function Process({ t }) {
   );
 }
 
-export function Faq({ t }) {
+// `introHref` points the intro link at the page's own form (the contact section by default).
+export function Faq({ t, introHref = "#contact" }) {
   const faq = t.faq;
 
   return (
@@ -119,7 +120,7 @@ export function Faq({ t }) {
           </h2>
           <p>
             {faq.intro}{" "}
-            <a className="link-underline" href="#contact">
+            <a className="link-underline" href={introHref}>
               {faq.introLink}
             </a>
           </p>

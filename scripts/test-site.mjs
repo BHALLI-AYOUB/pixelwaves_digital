@@ -4,6 +4,8 @@ import path from "node:path";
 import test from "node:test";
 import { articles, articlePaths } from "../src/site/data/articles.mjs";
 import { industryPages, servicePages } from "../src/site/data/services.mjs";
+import { growthPaths } from "../src/site/data/growth.mjs";
+import { testimonials } from "../src/site/data/testimonials.mjs";
 import { site } from "../src/site/data/site.mjs";
 
 const output = ".build/static";
@@ -20,7 +22,8 @@ test("sitemap represents every published route without duplicates", () => {
   assert.equal(servicePages.length, 12);
   assert.equal(industryPages.length, 12);
   assert.equal(articles.length, 10);
-  assert.equal(entries.length, 94);
+  // 94 original routes + /get-a-quote/, /fr/demander-un-devis/, /free-website-audit/, /fr/audit-site-web-gratuit/
+  assert.equal(entries.length, 98);
   assert.equal(entriesByUrl.size, entries.length);
   assert.ok(!sitemap.includes("/404.html"));
 });
@@ -101,6 +104,55 @@ test("both project brief forms are wired to the direct WhatsApp handoff", async 
   }
 });
 
+test("quote and audit pages: bilingual, linked, wired, with no public prices", async () => {
+  for (const [kind, paths] of Object.entries(growthPaths)) {
+    for (const [locale, pathname] of Object.entries(paths)) {
+      const html = await fs.readFile(pageFile(pathname), "utf8");
+      assert.ok(html.includes(`<html lang="${locale}"`), pathname);
+      assert.ok(entriesByUrl.has(origin + pathname), pathname);
+      assert.ok(html.includes(kind === "quote" ? "data-quote-configurator" : "data-audit-form"), pathname);
+      assert.ok(html.includes(kind === "quote" ? 'id="brief"' : 'id="request"'), pathname);
+      assert.ok(html.includes("https://wa.me/212776356930"), pathname);
+      const home = await fs.readFile(pageFile(site.localePaths[locale]), "utf8");
+      assert.ok(home.includes(`href="${pathname}`), `${pathname} linked from the home page`);
+    }
+  }
+  assert.ok(!sitemap.includes("/pricing/") && !sitemap.includes("/tarifs/"));
+});
+
+// PixelWaves does not publish prices. Amounts may appear only as the visitor's own budget
+// options (<option>, budget chips) and in blog articles that cite other agencies' prices.
+test("no public prices outside budget choices and editorial articles", async () => {
+  const blogPaths = new Set(articles.flatMap((article) => Object.values(articlePaths(article))));
+  for (const url of entriesByUrl.keys()) {
+    const pathname = new URL(url).pathname;
+    if (blogPaths.has(pathname)) continue;
+    const html = await fs.readFile(pageFile(pathname), "utf8");
+    const visible = html
+      .replace(/<script[\s\S]*?<\/script>/g, "")
+      .replace(/<option[\s\S]*?<\/option>/g, "")
+      .replace(/<fieldset class="choice-group" data-choice="budget">[\s\S]*?<\/fieldset>/g, "")
+      .replace(/data-[a-z-]+="[^"]*"/g, "");
+    assert.ok(!/\d[\d\s.,\u202f]*\s?(MAD|DH|dirhams?|€)/i.test(visible), `${pathname} shows an amount`);
+    assert.ok(!/"(price|priceSpecification|lowPrice|highPrice)"/.test(html), `${pathname} has price structured data`);
+  }
+});
+
+test("the homepage H1 is the plain sentence, not the animated word list", async () => {
+  for (const route of ["/", "/fr/"]) {
+    const html = await fs.readFile(pageFile(route), "utf8");
+    const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1];
+    assert.ok(!h1.includes("<"), route);
+    assert.ok(h1.length > 40, route);
+  }
+});
+
+test("no unapproved testimonial reaches the pages", async () => {
+  assert.equal(testimonials.length, 0);
+  const html = await fs.readFile(pageFile("/"), "utf8");
+  assert.ok(!html.includes('class="quote'));
+});
+
 if (process.env.TEST_ORIGIN) {
   test("HTTP crawl checks every canonical, linked page, asset and page fragment", async () => {
     const base = process.env.TEST_ORIGIN;
@@ -127,7 +179,7 @@ if (process.env.TEST_ORIGIN) {
       const response = await fetch(base + route, { method: "HEAD", redirect: "manual" });
       assert.equal(response.status, 200, route);
     }));
-    for (const [route, location] of [["/index.html", "/"], ["/fr/index.html", "/fr/"], ["/fr/blog/index.html", "/fr/blog/"], ["/solutions", "/solutions/"]]) {
+    for (const [route, location] of [["/index.html", "/"], ["/fr/index.html", "/fr/"], ["/fr/blog/index.html", "/fr/blog/"], ["/solutions", "/solutions/"], ["/get-a-quote", "/get-a-quote/"], ["/fr/demander-un-devis/index.html", "/fr/demander-un-devis/"], ["/free-website-audit", "/free-website-audit/"]]) {
       const result = await fetch(base + route, { redirect: "manual" });
       assert.equal(result.status, 308, route);
       assert.equal(new URL(result.headers.get("location"), base).pathname, location, route);

@@ -81,8 +81,30 @@ function trackUmami(name, data) {
   }
 }
 
+// Acquisition context added to contact-intent events: the campaign that brought the
+// visit (UTM tags, kept for the browser session), the referring site and a device class.
+// Values are filtered to short plain words; no personal data is ever attached.
+const safeValue = (value) => (typeof value === "string" && /^[\p{L}\p{N} _.-]{1,100}$/u.test(value) ? value : undefined);
+const campaign = (() => {
+  try {
+    const params = new URLSearchParams(location.search);
+    const tags = Object.fromEntries(["source", "medium", "campaign"].map((key) => [`utm_${key}`, safeValue(params.get(`utm_${key}`))]).filter(([, value]) => value));
+    if (Object.keys(tags).length) sessionStorage.setItem("pw-campaign", JSON.stringify(tags));
+    if (!sessionStorage.getItem("pw-referrer")) {
+      const host = document.referrer ? new URL(document.referrer).hostname : "";
+      sessionStorage.setItem("pw-referrer", host && host !== location.hostname ? host : "direct");
+    }
+    return { ...JSON.parse(sessionStorage.getItem("pw-campaign") || "{}"), referrer: safeValue(sessionStorage.getItem("pw-referrer")) };
+  } catch {
+    return {};
+  }
+})();
+const device = () => (innerWidth < 640 ? "mobile" : innerWidth < 1024 ? "tablet" : "desktop");
+const conversionEvents = /^(whatsapp_click|email_click|phone_click|project_brief_|cta_start_project|contact_form_|quote_|audit_request|service_cta_|hero_quote_brief)/;
+
 export function track(name, props = {}) {
-  const data = Object.fromEntries(Object.entries({ ...props, lang: document.documentElement.lang }).filter(([, value]) => value));
+  const context = conversionEvents.test(name) ? { ...campaign, device: device(), page: config.pathname } : {};
+  const data = Object.fromEntries(Object.entries({ ...props, ...context, lang: document.documentElement.lang }).filter(([, value]) => value));
   if (debug) console.info("[analytics]", name, data);
   if (isLocal) return;
   trackUmami(name, data);

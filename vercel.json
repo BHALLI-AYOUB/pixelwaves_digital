@@ -20,12 +20,15 @@
     { "src": "/fr/index\\.html", "status": 308, "headers": { "Location": "/fr/" } },
     { "src": "/((?:fr/)?(?:services|solutions|blog))/index\\.html", "status": 308, "headers": { "Location": "/$1/" } },
     { "src": "/(work|fr/projets|(?:fr/)?(?:services|solutions|blog))/([^/]+)/index\\.html", "status": 308, "headers": { "Location": "/$1/$2/" } },
+    { "src": "/(get-a-quote|free-website-audit|fr/demander-un-devis|fr/audit-site-web-gratuit)/index\\.html", "status": 308, "headers": { "Location": "/$1/" } },
     { "src": "/fr", "status": 308, "headers": { "Location": "/fr/" } },
+    { "src": "/(get-a-quote|free-website-audit|fr/demander-un-devis|fr/audit-site-web-gratuit)", "status": 308, "headers": { "Location": "/$1/" } },
     { "src": "/((?:fr/)?(?:services|solutions|blog))", "status": 308, "headers": { "Location": "/$1/" } },
     { "src": "/(work|fr/projets|(?:fr/)?(?:services|solutions|blog))/([^/.]+)", "status": 308, "headers": { "Location": "/$1/$2/" } },
     { "src": "/fr/", "dest": "/fr/index.html" },
     { "src": "/((?:fr/)?(?:services|solutions|blog))/", "dest": "/$1/index.html" },
     { "src": "/(work|fr/projets|(?:fr/)?(?:services|solutions|blog))/([^/]+)/", "dest": "/$1/$2/index.html" },
+    { "src": "/(get-a-quote|free-website-audit|fr/demander-un-devis|fr/audit-site-web-gratuit)/", "dest": "/$1/index.html" },
     { "handle": "filesystem" },
     { "src": "/(.*)", "status": 404, "dest": "/404.html" }
   ]

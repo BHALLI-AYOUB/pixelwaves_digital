@@ -98,8 +98,18 @@ export function Quote({ testimonial, locale, className = "quote" }) {
         <p>{locale === "fr" ? `«\u202f${testimonial.quote.fr}\u202f»` : `“${testimonial.quote.en}”`}</p>
       </blockquote>
       <figcaption>
-        {testimonial.name && <span className="quote-name">{testimonial.name}</span>}
-        <span className={testimonial.name ? "quote-role" : "quote-name"}>{testimonial.role[locale]}</span>
+        {(testimonial.photo || testimonial.logo) && (
+          <img className="quote-media" src={testimonial.photo || testimonial.logo} alt="" width="44" height="44" loading="lazy" decoding="async" />
+        )}
+        <span className="quote-who">
+          {testimonial.name && <span className="quote-name">{testimonial.name}</span>}
+          <span className={testimonial.name ? "quote-role" : "quote-name"}>{testimonial.role[locale]}</span>
+          {testimonial.link && (
+            <a className="quote-link link-underline" href={testimonial.link} target="_blank" rel="noopener" data-track="testimonial_project_link" data-track-project={testimonial.project}>
+              {locale === "fr" ? "Projet vérifiable" : "Verified project"}
+            </a>
+          )}
+        </span>
       </figcaption>
     </figure>
   );

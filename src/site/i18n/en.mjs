@@ -248,7 +248,7 @@ export default {
 
   servicePage: {
     breadcrumb: "Services",
-    cta: "Get a quote",
+    cta: "Request a quote",
     work: "See our work",
     includedLabel: "What's included",
     stackLabel: "Technologies",

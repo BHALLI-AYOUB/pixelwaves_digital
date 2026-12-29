@@ -1,6 +1,7 @@
 import React from "react";
 import logos from "../data/logos.json";
 import { projects } from "../data/projects.mjs";
+import { growthPaths } from "../data/growth.mjs";
 import { casePaths } from "../data/site.mjs";
 import { Icon, WorkImage, workImageColor } from "./Brand.jsx";
 
@@ -67,8 +68,11 @@ export function Hero({ t, locale }) {
           {hero.kicker}
         </p>
 
-        <h1 className="hero-title t-display" aria-label={hero.srTitle}>
-          <span aria-hidden="true">
+        {/* The heading is the plain sentence; the animated headline below is the same
+            message drawn for sighted visitors, so the rotating words never leak into the H1. */}
+        <h1 className="sr-only">{hero.srTitle}</h1>
+        <div className="hero-title t-display" aria-hidden="true">
+          <span>
             <span className="hero-line">
               <span>{hero.titleStart}</span>
             </span>
@@ -89,7 +93,7 @@ export function Hero({ t, locale }) {
               <span>{hero.titleEnd}</span>
             </span>
           </span>
-        </h1>
+        </div>
 
         <div className="hero-foot">
           <div className="hero-copy">
@@ -105,6 +109,11 @@ export function Hero({ t, locale }) {
                 {hero.secondary}
               </a>
             </div>
+            <p className="hero-note">
+              <a className="link-underline" href={`${growthPaths.quote[locale]}#brief`} data-track="hero_quote_brief">
+                {locale === "fr" ? "Demander un devis : décrivez votre projet en cinq étapes" : "Request a quote: describe your project in five steps"}
+              </a>
+            </p>
           </div>
 
           <a className="hero-feature hero-in" href={casePaths[locale](featured.slug)} style={{ "--d": "560ms" }} data-track="case_open" data-track-project={featured.slug}>

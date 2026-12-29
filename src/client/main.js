@@ -1,6 +1,8 @@
 // Progressive enhancement for the static pages: navigation, scroll reveals,
 // pointer glows, light parallax and the contact form. Everything works without it.
-import "./analytics.js";
+import { track } from "./analytics.js";
+import { initAudit } from "./audit.js";
+import { initConfigurator } from "./configurator.js";
 import { initHeroWaves } from "./hero-waves.js";
 
 const root = document.documentElement;
@@ -282,6 +284,7 @@ if (form) {
   };
   form.addEventListener("input", clearOnEdit);
   form.addEventListener("change", clearOnEdit);
+  form.addEventListener("focusin", () => track("contact_form_start", { project: context }), { once: true });
 
   // Service rows link to the form and preselect the matching project type.
   document.addEventListener("click", (event) => {
@@ -335,5 +338,11 @@ if (blog) {
   search.addEventListener("input", filterArticles);
   category.addEventListener("change", filterArticles);
 }
+
+/* ─── Project brief configurator and audit request ─────────────── */
+const configuratorForm = document.querySelector("[data-quote-configurator]");
+if (configuratorForm) initConfigurator(configuratorForm);
+const auditForm = document.querySelector("[data-audit-form]");
+if (auditForm) initAudit(auditForm);
 
 root.classList.add("js");
