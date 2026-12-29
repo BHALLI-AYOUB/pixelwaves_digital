@@ -7,7 +7,9 @@ import { industryPages, servicePages } from "../src/site/data/services.mjs";
 import { growthPaths } from "../src/site/data/growth.mjs";
 import { cleanPayload, cleanProps } from "../src/client/analytics-privacy.js";
 import { publicUrl } from "../src/client/audit.js";
-import { testimonials } from "../src/site/data/testimonials.mjs";
+import { allTestimonials, isPublishable } from "../src/site/data/testimonials.mjs";
+import { projects } from "../src/site/data/projects.mjs";
+import { spawnSync } from "node:child_process";
 import { site } from "../src/site/data/site.mjs";
 
 const output = ".build/static";
@@ -150,10 +152,32 @@ test("the homepage H1 is the plain sentence, not the animated word list", async 
   }
 });
 
-test("no unapproved testimonial reaches the pages", async () => {
-  assert.equal(testimonials.length, 0);
-  const html = await fs.readFile(pageFile("/"), "utf8");
-  assert.ok(!html.includes('class="quote'));
+test("no unapproved testimonial reaches the pages, and no review markup is generated", async () => {
+  assert.ok(allTestimonials.length >= 6);
+  assert.equal(isPublishable({ approval: { wording: true, publication: false } }), false);
+  assert.equal(isPublishable({ approval: { wording: false, publication: true } }), false);
+  assert.equal(isPublishable({ approval: { wording: true, publication: true } }), true);
+  const ids = new Set(allTestimonials.map((testimonial) => testimonial.id));
+  assert.equal(ids.size, allTestimonials.length, "testimonial ids are unique");
+  for (const testimonial of allTestimonials) {
+    assert.ok(projects.some((project) => project.slug === testimonial.project), `${testimonial.id}: unknown project`);
+    assert.ok(testimonial.rating === null || (Number.isInteger(testimonial.rating) && testimonial.rating >= 1 && testimonial.rating <= 5), `${testimonial.id}: rating`);
+  }
+  const drafts = allTestimonials.filter((testimonial) => !isPublishable(testimonial));
+  // A distinctive, entity-free slice of each draft in both languages.
+  const needles = drafts.flatMap((testimonial) => Object.values(testimonial.quote).map((text) => text.replace(/[’'«»“”]/g, " ").split(/\s+/).slice(2, 8).join(" ")));
+  for (const url of entriesByUrl.keys()) {
+    const html = (await fs.readFile(pageFile(new URL(url).pathname), "utf8")).replace(/&#x27;|&#39;|’|'/g, " ");
+    for (const needle of needles) assert.ok(!html.includes(needle), `${url} contains draft testimonial text: ${needle}`);
+    assert.ok(!html.includes("quote-pending") && !html.includes("is-pending"), `${url} shows a pending marker`);
+    assert.ok(!/"@type":"(Review|AggregateRating)"|"aggregateRating"|"review"/.test(html), `${url} has review structured data`);
+  }
+});
+
+test("the testimonial preview is refused for deploy builds", () => {
+  const result = spawnSync(process.execPath, ["scripts/build.mjs", "--deploy", "--preview-testimonials"], { encoding: "utf8" });
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /local only/);
 });
 
 if (process.env.TEST_ORIGIN) {

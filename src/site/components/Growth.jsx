@@ -4,6 +4,8 @@ import { auditCopy, configuratorCopy, growthPaths, quoteCopy } from "../data/gro
 import { site, whatsappFor } from "../data/site.mjs";
 import { Icon } from "./Brand.jsx";
 import { Faq } from "./Services.jsx";
+import { testimonials } from "../data/testimonials.mjs";
+import { TestimonialList } from "./Work.jsx";
 
 function SectionLabel({ children, id }) {
   return (
@@ -217,7 +219,7 @@ export function QuoteContent({ t, locale }) {
       <GrowthHero t={t} locale={locale} copy={copy} primaryHref="#brief" track="quote_hero_start" whatsappTopic={copy.navLabel} />
 
       <section id="brief" className="section sheet theme-dark contact calc-section" aria-labelledby="brief-title">
-        <div className="contact-glow" aria-hidden="true" />
+        <div className="contact-glow contact-glow--top" aria-hidden="true" />
         <div className="shell growth-form-grid">
           <div>
             <SectionLabel>{copy.calcLabel}</SectionLabel>
@@ -225,6 +227,8 @@ export function QuoteContent({ t, locale }) {
               {copy.calcTitle}
             </h2>
             <p className="t-lead contact-lead">{copy.calcIntro}</p>
+            {/* Two approved client quotes beside the form; nothing renders while none is approved. */}
+            <TestimonialList items={testimonials.slice(0, 2)} locale={locale} className="quotes--compact" />
           </div>
           <Configurator locale={locale} />
         </div>
@@ -382,7 +386,7 @@ export function AuditContent({ t, locale }) {
       </section>
 
       <section id="request" className="section sheet theme-dark contact" aria-labelledby="request-title">
-        <div className="contact-glow" aria-hidden="true" />
+        <div className="contact-glow contact-glow--top" aria-hidden="true" />
         <div className="shell growth-form-grid">
           <div>
             <SectionLabel>{copy.formLabel}</SectionLabel>

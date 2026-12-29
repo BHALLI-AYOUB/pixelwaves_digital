@@ -7,7 +7,7 @@ import { articlePaths, articles } from "../data/articles.mjs";
 import { serviceExtras } from "../data/service-extras.mjs";
 import { testimonialsFor } from "../data/testimonials.mjs";
 import { PlanCta } from "./Growth.jsx";
-import { Quote } from "./Work.jsx";
+import { TestimonialList } from "./Work.jsx";
 import { Faq, Process } from "./Services.jsx";
 
 function SectionLabel({ children }) {
@@ -179,9 +179,7 @@ function ServiceWork({ t, locale, page }) {
           {sp.proofTitle}
         </h2>
         {page[locale].example && <p className="t-lead">{page[locale].example}</p>}
-        {testimonialsFor({ service: page.id, projects: page.projects }).map((testimonial) => (
-          <Quote key={testimonial.project} testimonial={testimonial} locale={locale} className="quote quote--case" />
-        ))}
+        <TestimonialList items={testimonialsFor({ service: page.id, projects: page.projects })} locale={locale} className="quotes--service" quoteClassName="quote quote--case" />
         <div className="service-work">
           {shown.map((project) => (
             <a key={project.slug} className="next-card" href={casePaths[locale](project.slug)} data-track="case_open" data-track-project={project.slug}>

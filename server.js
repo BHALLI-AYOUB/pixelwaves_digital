@@ -5,7 +5,8 @@ const zlib = require("zlib");
 
 const host = "127.0.0.1";
 const port = Number(process.env.PORT) || 3000;
-const rootDir = __dirname;
+// SITE_ROOT serves another build folder, e.g. .preview/ for the testimonial preview.
+const rootDir = process.env.SITE_ROOT ? path.resolve(__dirname, process.env.SITE_ROOT) : __dirname;
 
 const contentTypes = {
   ".css": "text/css; charset=utf-8",

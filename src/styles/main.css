@@ -3283,10 +3283,45 @@
   .plan-text { color: var(--muted); }
   .plan-card .circle-icon { position: absolute; top: clamp(1.5rem, 3vw, 2.25rem); right: clamp(1.5rem, 3vw, 2.25rem); }
 
-  .quote figcaption:has(.quote-media) { display: flex; align-items: center; gap: 0.875rem; }
-  .quote-media { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: #fff; }
+  /* Testimonials: white client marks on dark cards, a thin brand accent, CSS-only scroll on mobile. */
+  .quote { position: relative; overflow: hidden; }
+  .quote::before {
+    content: ""; position: absolute; inset: 0 0 auto; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--purple-400) 30%, #38bdf8 70%, transparent);
+    opacity: 0.55;
+  }
+  .quote-logo { display: block; height: 28px; }
+  .quote-logo img { height: 100%; width: auto; max-width: 160px; object-fit: contain; object-position: left center; opacity: 0.92; }
+  .quote-logo--mark { height: 40px; }
+  .quote figcaption { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.75rem 1.5rem; padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, 0.09); }
   .quote-who { display: grid; gap: 0.125rem; }
-  .quote-link { font-size: 0.875rem; }
+  .quote-link { font-size: 0.875rem; white-space: nowrap; }
+  .quote-pending {
+    align-self: flex-start; padding: 0.25rem 0.625rem; border-radius: 999px;
+    font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.04em; text-transform: uppercase;
+    color: #fde68a; background: rgba(250, 204, 21, 0.12); box-shadow: inset 0 0 0 1px rgba(250, 204, 21, 0.35);
+  }
+  .quote.is-pending { box-shadow: inset 0 0 0 1px rgba(250, 204, 21, 0.35); }
+  @media (min-width: 1100px) { .quotes--grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 639px) {
+    .quotes--grid {
+      grid-auto-flow: column; grid-auto-columns: 86%; grid-template-columns: none;
+      overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 0;
+      padding-bottom: 0.75rem; scrollbar-width: thin;
+    }
+    .quotes--grid > .quote { scroll-snap-align: start; }
+  }
+  .quotes--service { margin-top: clamp(2rem, 4vw, 3rem); }
+  .quotes--service .quote--case { margin-top: 0; }
+  .quotes--compact { grid-template-columns: none !important; gap: 1rem; margin-top: clamp(2rem, 4vw, 3rem); }
+  .quotes--compact .quote { gap: 1.25rem; padding: 1.5rem; }
+  .quotes--compact .quote blockquote p { font-family: var(--font-sans); font-size: 1rem; font-weight: 400; line-height: 1.6; letter-spacing: 0; color: rgba(255, 255, 255, 0.88); }
+  .growth-form-grid { align-items: start; }
+  /* The form replaces its no-JS fallback after load and the section grows: anchor the glow
+     to the top so that growth cannot move it (no layout shift). */
+  .contact-glow--top { top: clamp(8rem, 20vw, 18rem); bottom: auto; }
+  .quotes-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: clamp(2rem, 4vw, 3rem); }
+  .quotes-cta p { font-family: var(--font-display); font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.625rem); font-weight: 500; letter-spacing: -0.015em; }
   .case-results { display: grid; gap: 0.5rem; margin-top: 0.5rem; }
   .case-results small { color: var(--muted); }
   .case-cta-actions { justify-content: center; }

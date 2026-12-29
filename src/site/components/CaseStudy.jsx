@@ -174,7 +174,7 @@ function CaseOverview({ t, locale, project }) {
         {testimonials
           .filter((testimonial) => testimonial.project === project.slug)
           .map((testimonial) => (
-            <Quote key={testimonial.project} testimonial={testimonial} locale={locale} className="quote quote--case" />
+            <Quote key={testimonial.id} testimonial={testimonial} locale={locale} className="quote quote--case" showCase={false} />
           ))}
 
         <div className="case-facts-wrap">
