@@ -1,6 +1,8 @@
 // Loads the configured analytics providers and sends them the same events.
 // On localhost nothing is sent: events are logged to the console instead, and
 // `?analytics=debug` logs them on any host.
+import { cleanPayload, cleanProps, safeValue } from "./analytics-privacy.js";
+
 const config = JSON.parse(document.getElementById("analytics-config")?.textContent || "{}");
 const isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 const debug = isLocal || new URLSearchParams(location.search).get("analytics") === "debug";
@@ -35,27 +37,8 @@ if (!isLocal) {
       "data-performance": "true",
       "data-before-send": "filterPixelWavesAnalytics",
     });
-    // Keep campaign attribution while stripping query parameters outside the campaign set.
-    window.filterPixelWavesAnalytics = (_type, payload) => {
-      for (const field of ["url", "referrer"]) {
-        if (!payload[field]) continue;
-        try {
-          const parsed = new URL(payload[field], location.origin);
-          const allowed = field === "url" ? /^(utm_(source|medium|campaign|content|term)|gclid|fbclid)$/ : /^$/;
-          for (const name of new Set(parsed.searchParams.keys())) {
-            const value = parsed.searchParams.get(name);
-            if (!allowed.test(name) || !/^[\p{L}\p{N} _.-]{1,100}$/u.test(value)) parsed.searchParams.delete(name);
-          }
-          parsed.username = "";
-          parsed.password = "";
-          parsed.hash = "";
-          payload[field] = field === "url" ? config.pathname + parsed.search : parsed.origin;
-        } catch {
-          delete payload[field];
-        }
-      }
-      return payload;
-    };
+    // Keep campaign attribution while stripping everything else (see analytics-privacy.js).
+    window.filterPixelWavesAnalytics = (_type, payload) => cleanPayload(payload, { pathname: config.pathname, origin: location.origin });
     script.addEventListener("load", () => {
       umamiLoading = false;
       for (const [name, data] of umamiEvents.splice(0)) trackUmami(name, data);
@@ -84,7 +67,6 @@ function trackUmami(name, data) {
 // Acquisition context added to contact-intent events: the campaign that brought the
 // visit (UTM tags, kept for the browser session), the referring site and a device class.
 // Values are filtered to short plain words; no personal data is ever attached.
-const safeValue = (value) => (typeof value === "string" && /^[\p{L}\p{N} _.-]{1,100}$/u.test(value) ? value : undefined);
 const campaign = (() => {
   try {
     const params = new URLSearchParams(location.search);
@@ -100,11 +82,14 @@ const campaign = (() => {
   }
 })();
 const device = () => (innerWidth < 640 ? "mobile" : innerWidth < 1024 ? "tablet" : "desktop");
-const conversionEvents = /^(whatsapp_click|email_click|phone_click|project_brief_|cta_start_project|contact_form_|quote_|audit_request|service_cta_|hero_quote_brief)/;
+const conversionEvents = /^(whatsapp_click|email_click|phone_click|project_brief_|cta_start_project|contact_form_|quote_|audit_request|service_cta_|hero_quote_brief|nav_quote)/;
+
+// Page scripts reach this through src/client/track.js.
+window.pwTrack = (name, props) => track(name, props);
 
 export function track(name, props = {}) {
   const context = conversionEvents.test(name) ? { ...campaign, device: device(), page: config.pathname } : {};
-  const data = Object.fromEntries(Object.entries({ ...props, ...context, lang: document.documentElement.lang }).filter(([, value]) => value));
+  const data = cleanProps({ ...props, ...context, lang: document.documentElement.lang });
   if (debug) console.info("[analytics]", name, data);
   if (isLocal) return;
   trackUmami(name, data);

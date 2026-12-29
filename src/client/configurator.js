@@ -2,7 +2,7 @@
 // It turns the answers into a written brief for WhatsApp. It never computes a price:
 // PixelWaves quotes each project individually. Answers stay in the page: nothing is
 // stored or sent anywhere until the visitor sends the WhatsApp message themselves.
-import { track } from "./analytics.js";
+import { track } from "./track.js";
 import { briefLines, openWhatsApp } from "./whatsapp-handoff.js";
 
 const required = { 1: ["type"], 2: ["pages", "languages"], 3: [], 4: ["seo", "care"], 5: ["timeline", "name"] };

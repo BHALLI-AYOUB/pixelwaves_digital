@@ -3,7 +3,7 @@ import { absoluteUrl, site } from "./data/site.mjs";
 
 const fonts = ["/public/fonts/bricolage-display.woff2", "/public/fonts/geist.woff2"];
 
-export function Document({ locale, t, title, description, pathname, alternates, ogImage, jsonLd, assets, article, noindex = false, children }) {
+export function Document({ locale, t, title, description, pathname, alternates, ogImage, jsonLd, assets, pageScript, article, noindex = false, children }) {
   const preview = process.env.VERCEL_ENV === "preview";
   return (
     <html lang={locale} dir="ltr">
@@ -63,6 +63,7 @@ export function Document({ locale, t, title, description, pathname, alternates, 
         </a>
         {children}
         <script src={assets.js} defer />
+        {pageScript && <script src={pageScript} defer />}
       </body>
     </html>
   );

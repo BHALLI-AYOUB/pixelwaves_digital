@@ -4,7 +4,7 @@
 // The optional PageSpeed check runs in the visitor's browser against Google's public
 // PageSpeed Insights API, without an API key, so no credential ships in the page.
 // Only scores Google actually returns are displayed; failures say so plainly.
-import { track } from "./analytics.js";
+import { track } from "./track.js";
 import { briefLines, openWhatsApp } from "./whatsapp-handoff.js";
 
 const PSI_ENDPOINT = "https://www.googleapis.com/pagespeedonline/v5/runPagespeed";
@@ -133,18 +133,31 @@ export function initAudit(form) {
       psiResult.replaceChildren(list, paragraph("psi-note", copy.psiSource), paragraph("psi-note", copy.psiIncluded), reportLink(url));
       track("audit_pagespeed_result", { status: "ok" });
     } catch (error) {
+      if (running !== controller) return; // superseded by a newer check: leave its result alone
       measured = null;
       const limited = error.kind === "limit";
       psiResult.replaceChildren(paragraph("psi-note", limited ? copy.psiLimit : copy.psiError), reportLink(url));
       track("audit_pagespeed_result", { status: limited ? "limit" : controller.signal.aborted ? "timeout" : "error" });
     } finally {
       clearTimeout(timer);
-      if (running === controller) running = null;
-      psiButton.disabled = false;
+      if (running === controller) {
+        running = null;
+        psiButton.disabled = false;
+      }
     }
   }
 
   psiButton.addEventListener("click", runPageSpeed);
+  // Scores belong to one address: editing the URL removes them (and any check in progress).
+  form.elements.url.addEventListener("input", () => {
+    if (!measured && !running) return;
+    if (measured && publicUrl(value("url"))?.href === measured.url) return;
+    running?.abort();
+    running = null;
+    measured = null;
+    psiButton.disabled = false;
+    psiResult.replaceChildren();
+  });
 
   form.addEventListener("focusin", () => {
     if (started) return;

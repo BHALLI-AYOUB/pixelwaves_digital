@@ -38,7 +38,12 @@ async function assetUrl(file) {
 
 async function writePages() {
   const { renderPages } = await import(`${pathToFileURL(renderBundle).href}?t=${Date.now()}`);
-  const assets = { css: await assetUrl("styles.css"), js: await assetUrl("app.js") };
+  const assets = {
+    css: await assetUrl("styles.css"),
+    js: await assetUrl("app.js"),
+    // Page-specific scripts, loaded after app.js only where their form is.
+    pageJs: { quote: await assetUrl("app-quote.js"), audit: await assetUrl("app-audit.js") },
+  };
   const pages = renderPages({ assets });
   for (const page of pages) {
     const target = path.join(outputDir, page.path);
@@ -64,8 +69,9 @@ const renderPlugin = {
 };
 
 const clientOptions = {
-  entryPoints: ["src/client/main.js"],
-  outfile: path.join(outputDir, "app.js"),
+  entryPoints: { app: "src/client/main.js", "app-quote": "src/client/quote-page.js", "app-audit": "src/client/audit-page.js" },
+  outdir: outputDir,
+  entryNames: "[name]",
   bundle: true,
   minify: !watch,
   format: "iife",

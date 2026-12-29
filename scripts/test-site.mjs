@@ -5,6 +5,8 @@ import test from "node:test";
 import { articles, articlePaths } from "../src/site/data/articles.mjs";
 import { industryPages, servicePages } from "../src/site/data/services.mjs";
 import { growthPaths } from "../src/site/data/growth.mjs";
+import { cleanPayload, cleanProps } from "../src/client/analytics-privacy.js";
+import { publicUrl } from "../src/client/audit.js";
 import { testimonials } from "../src/site/data/testimonials.mjs";
 import { site } from "../src/site/data/site.mjs";
 
@@ -89,6 +91,7 @@ test("production output does not package source or contact credentials", async (
   const files = await fs.readdir(output);
   for (const file of [".env", "src", "api", "server.js", "package.json", "node_modules"]) assert.ok(!files.includes(file));
   assert.equal(files.filter((file) => /^app\.[a-f0-9]{10}\.js$/.test(file)).length, 1);
+  assert.equal(files.filter((file) => /^app-(quote|audit)\.[a-f0-9]{10}\.js$/.test(file)).length, 2);
   assert.equal(files.filter((file) => /^styles\.[a-f0-9]{10}\.css$/.test(file)).length, 1);
   const notFound = await fs.readFile(pageFile("/404.html"), "utf8");
   assert.ok(notFound.includes('content="noindex"') && !notFound.includes('id="analytics-config"'));
@@ -194,3 +197,25 @@ if (process.env.TEST_ORIGIN) {
     assert.equal(result.status, 404);
   });
 }
+
+test("analytics filters keep campaign tags and drop anything personal or sensitive", () => {
+  const clean = (url, referrer) => cleanPayload({ url, referrer, title: "x" }, { pathname: "/get-a-quote/", origin: "https://www.pixelwaves-digital.com" });
+  const a = clean(
+    "https://www.pixelwaves-digital.com/get-a-quote/?utm_source=instagram&utm_campaign=spring_2027&email=sara%40mail.com&phone=212600000000&gclid=Cj0KCQ&fbclid=IwAR1&token=abc#name=Sara",
+    "https://mail.google.com/mail/u/0/#inbox/FMfcgz?x=1",
+  );
+  assert.equal(a.url, "/get-a-quote/?utm_source=instagram&utm_campaign=spring_2027");
+  assert.equal(a.referrer, "https://mail.google.com");
+  assert.equal(clean("/get-a-quote/?utm_source=a%40b.com&utm_medium=0612345678&utm_term=https%3A%2F%2Fx.ma").url, "/get-a-quote/");
+  assert.equal(clean("/x", "javascript:alert(1)").referrer, undefined);
+  assert.equal(clean("/x", "not a url").referrer, "https://www.pixelwaves-digital.com");
+  assert.deepEqual(cleanProps({ project: "header", step: "3", email: "a@b.ma", phone: "+212 600000000", digits: "0612345678", url: "https://x.ma/?q=1", note: "x".repeat(101), empty: "" }), { project: "header", step: "3" });
+});
+
+test("audit URL validation accepts public sites and refuses local, private or unsafe targets", () => {
+  for (const value of ["http://localhost:3000", "http://127.0.0.1", "http://192.168.1.10", "http://10.0.0.1/admin", "http://[::1]/", "https://user:pass@example.ma", "ftp://site.ma", "javascript:alert(1)", "https://intranet.corp", "https://printer.local", "https://site.ma:8080", "file:///etc/passwd", "https://" + "a".repeat(300) + ".ma"]) {
+    assert.equal(publicUrl(value), null, value);
+  }
+  assert.equal(publicUrl("elitegear.ma")?.href, "https://elitegear.ma/");
+  assert.equal(publicUrl("https://www.pixelwaves-digital.com/fr/#contact")?.href, "https://www.pixelwaves-digital.com/fr/");
+});

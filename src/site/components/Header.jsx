@@ -1,6 +1,7 @@
 import React from "react";
 import { site } from "../data/site.mjs";
 import { directoryPaths } from "../data/services.mjs";
+import { growthPaths, quoteCopy } from "../data/growth.mjs";
 import { Icon, Logo } from "./Brand.jsx";
 
 // `alternates` maps each language to this page's translation (home by default).
@@ -44,8 +45,8 @@ export function SiteHeader({ t, locale, base = "", showLang = true, solid = fals
           </nav>
           <div className="nav-actions">
             {showLang && <LangSwitch t={t} locale={locale} alternates={alternates} />}
-            <a className="btn btn-primary btn-sm nav-cta" href={`${base}#contact`} data-glow>
-              {t.nav.cta}
+            <a className="btn btn-primary btn-sm nav-cta" href={`${growthPaths.quote[locale]}#brief`} data-track="nav_quote" data-track-project="header" data-glow>
+              {quoteCopy[locale].navLabel}
             </a>
             <button
               className="menu-toggle"
@@ -82,8 +83,8 @@ export function SiteHeader({ t, locale, base = "", showLang = true, solid = fals
           </ul>
         </nav>
         <div className="menu-foot">
-          <a className="btn btn-primary" href={`${base}#contact`} data-menu-link>
-            {t.nav.cta}
+          <a className="btn btn-primary" href={`${growthPaths.quote[locale]}#brief`} data-track="nav_quote" data-track-project="mobile_menu" data-menu-link>
+            {quoteCopy[locale].navLabel}
             <span className="btn-icon">
               <Icon name="arrowRight" className="h-4 w-4" />
             </span>

@@ -378,6 +378,7 @@ function GrowthPage({ t, locale, assets, kind }) {
       ogImage="/public/brand/og.jpg"
       jsonLd={growthJsonLd({ locale, pathname, name: copy.navLabel, description: copy.metaDescription, faq: copy.faq, pageType: kind === "quote" ? ["WebPage", "ContactPage"] : "WebPage", main })}
       assets={assets}
+      pageScript={assets.pageJs?.[kind]}
     >
       <SiteHeader t={t} locale={locale} base={home} alternates={alternates} />
       <main id="main" data-analytics-page={kind === "quote" ? "quote_page_visit" : "audit_page_visit"}>

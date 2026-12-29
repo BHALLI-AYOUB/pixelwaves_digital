@@ -47,7 +47,7 @@ function resolvePath(urlPath) {
 }
 
 const pageDirectory = /^(?:\/fr|\/(?:fr\/)?(?:services|solutions|blog)|\/(?:get-a-quote|free-website-audit|fr\/demander-un-devis|fr\/audit-site-web-gratuit)|\/(?:work|fr\/projets|(?:fr\/)?(?:services|solutions|blog))\/[^/.]+)$/;
-const rootAssets = /^\/(?:index\.html|404\.html|mentions-legales\.html|confidentialite\.html|app\.js|styles\.css|favicon\.ico|robots\.txt|sitemap\.xml|site\.webmanifest)$/;
+const rootAssets = /^\/(?:index\.html|404\.html|mentions-legales\.html|confidentialite\.html|app(?:-quote|-audit)?\.js|styles\.css|favicon\.ico|robots\.txt|sitemap\.xml|site\.webmanifest)$/;
 
 function canonicalPath(pathname) {
   if (pathname === "/index.html") return "/";
