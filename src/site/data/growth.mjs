@@ -1,6 +1,9 @@
 // Client-acquisition pages: the quote request (project brief configurator) and the free website audit.
 // URLs, copy and the questions each page answers, in English and French.
 
+// In-page PageSpeed API test (off by default: keyless calls currently get a zero quota from Google).
+export const pagespeedInPage = process.env.PAGESPEED_IN_PAGE === "1";
+
 export const growthPaths = {
   quote: { en: "/get-a-quote/", fr: "/fr/demander-un-devis/" },
   audit: { en: "/free-website-audit/", fr: "/fr/audit-site-web-gratuit/" },
@@ -183,7 +186,7 @@ export const auditCopy = {
     stepsTitle: "Tools measure. A person recommends.",
     steps: [
       ["You send your request", "Fill in the form below. It opens WhatsApp with your request ready to send to our team."],
-      ["Optional automated measurement", "You can run a Google PageSpeed Insights test on your homepage right here. Those scores come from Google's lab test, not from us."],
+      ["Optional automated measurement", "You can launch a Google PageSpeed Insights test of your homepage from this page. Those scores come from Google's lab test, not from us."],
       ["Our manual review", "A member of the team reviews your site and shares observations and priorities with you. Recommendations are our professional opinion, kept separate from measured data."],
     ],
     formLabel: "Request",
@@ -211,6 +214,10 @@ export const auditCopy = {
     privacyLink: "Privacy policy",
     fallback: "Send us your website address on WhatsApp or by email to request your free audit.",
     psiTitle: "Automated check: Google PageSpeed Insights",
+    // Default mode: open Google's own PageSpeed Insights page for the address (always available).
+    psiLinkText: "Run Google's free lab test on the address above: PageSpeed Insights opens in a new tab with your address filled in. Your address is sent to Google, not to us. You can share the result with us, or simply send your request: we measure it ourselves.",
+    psiOpen: "Test this address on PageSpeed Insights",
+    psiOpened: "PageSpeed Insights opened in a new tab. Those scores are Google lab measurements; our review comes on top of them.",
     psiText: "Run Google's lab test on the address above (mobile). Your address is sent to Google to run the test. It can take up to a minute.",
     psiRun: "Run the PageSpeed test",
     psiRunning: "Testing with Google PageSpeed Insights…",
@@ -249,7 +256,7 @@ export const auditCopy = {
     stepsTitle: "Des mesures automatiques, des recommandations humaines.",
     steps: [
       ["Vous envoyez votre demande", "Remplissez le formulaire ci-dessous. Il ouvre WhatsApp avec votre demande prête à être envoyée à notre équipe."],
-      ["Mesure automatique facultative", "Vous pouvez lancer ici un test Google PageSpeed Insights sur votre page d’accueil. Ces scores proviennent du test de laboratoire de Google, pas de nous."],
+      ["Mesure automatique facultative", "Vous pouvez lancer depuis cette page un test Google PageSpeed Insights de votre page d’accueil. Ces scores proviennent du test de laboratoire de Google, pas de nous."],
       ["Notre analyse manuelle", "Un membre de l’équipe analyse votre site et vous partage ses observations et priorités. Les recommandations sont notre avis professionnel, séparé des données mesurées."],
     ],
     formLabel: "Demande",
@@ -277,6 +284,9 @@ export const auditCopy = {
     privacyLink: "Politique de confidentialité",
     fallback: "Envoyez-nous l’adresse de votre site sur WhatsApp ou par email pour demander votre audit gratuit.",
     psiTitle: "Vérification automatique : Google PageSpeed Insights",
+    psiLinkText: "Lancez le test de laboratoire gratuit de Google sur l’adresse ci-dessus : PageSpeed Insights s’ouvre dans un nouvel onglet avec votre adresse. Elle est transmise à Google, pas à nous. Vous pouvez nous partager le résultat, ou simplement envoyer votre demande : nous ferons la mesure nous-mêmes.",
+    psiOpen: "Tester cette adresse sur PageSpeed Insights",
+    psiOpened: "PageSpeed Insights s’est ouvert dans un nouvel onglet. Ces scores sont des mesures de laboratoire de Google ; notre analyse vient en plus.",
     psiText: "Lancez le test de laboratoire de Google sur l’adresse ci-dessus (mobile). Votre adresse est transmise à Google pour réaliser le test. Cela peut prendre jusqu’à une minute.",
     psiRun: "Lancer le test PageSpeed",
     psiRunning: "Test en cours avec Google PageSpeed Insights…",

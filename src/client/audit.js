@@ -147,7 +147,22 @@ export function initAudit(form) {
     }
   }
 
-  psiButton.addEventListener("click", runPageSpeed);
+  psiButton?.addEventListener("click", runPageSpeed);
+
+  // Link mode: open Google's PageSpeed Insights page for the validated address.
+  form.querySelector("[data-psi-open]")?.addEventListener("click", (event) => {
+    const url = publicUrl(value("url"));
+    if (!url) {
+      event.preventDefault();
+      setError("url", value("url") ? copy.errors.urlInvalid : copy.errors.url);
+      form.elements.url.focus();
+      return;
+    }
+    setError("url", "");
+    event.currentTarget.href = `https://pagespeed.web.dev/analysis?url=${encodeURIComponent(url.href)}&form_factor=mobile`;
+    psiResult.replaceChildren(paragraph("psi-note", copy.psiOpened));
+    track("audit_pagespeed_open");
+  });
   // Scores belong to one address: editing the URL removes them (and any check in progress).
   form.elements.url.addEventListener("input", () => {
     if (!measured && !running) return;
