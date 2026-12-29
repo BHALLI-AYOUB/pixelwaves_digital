@@ -1,7 +1,8 @@
 import React from "react";
 import { caseDetails } from "../data/case-details.mjs";
+import { PlanCta } from "./Growth.jsx";
 import { servicePages, servicePaths } from "../data/services.mjs";
-import { casePaths, site } from "../data/site.mjs";
+import { casePaths, site, whatsappFor } from "../data/site.mjs";
 import { testimonials } from "../data/testimonials.mjs";
 import { BrowserFrame, hasShotImage, Icon, PhoneFrame, WorkImage, workImageColor } from "./Brand.jsx";
 import { Quote } from "./Work.jsx";
@@ -112,6 +113,12 @@ function CaseOverview({ t, locale, project }) {
               <p>{detail[locale][0]}</p>
               <h3>{french ? "Notre approche" : "Our approach"}</h3>
               <p>{detail[locale][1]}</p>
+              {detail.results?.length > 0 && <>
+                <h3>{french ? "Résultats mesurés" : "Measured results"}</h3>
+                <ul className="case-results">{detail.results.map((result) => (
+                  <li key={result.en}><strong>{result.value}</strong> {result[locale]} <small>({result.source})</small></li>
+                ))}</ul>
+              </>}
               <h3>{french ? "Services associés" : "Related services"}</h3>
               <ul className="service-page-links">{detail.services.map((id) => {
                 const page = servicePages.find((service) => service.id === id);
@@ -167,7 +174,7 @@ function CaseOverview({ t, locale, project }) {
         {testimonials
           .filter((testimonial) => testimonial.project === project.slug)
           .map((testimonial) => (
-            <Quote key={testimonial.project} testimonial={testimonial} locale={locale} className="quote quote--case" />
+            <Quote key={testimonial.id} testimonial={testimonial} locale={locale} className="quote quote--case" showCase={false} />
           ))}
 
         <div className="case-facts-wrap">
@@ -284,12 +291,17 @@ function CaseNext({ t, locale, project, next }) {
         <div className="case-cta" data-reveal>
           <h2 className="t-display case-cta-title">{cs.ctaTitle}</h2>
           <p className="t-lead">{cs.ctaText}</p>
-          <a className="btn btn-primary" href={`${home}#contact`} data-glow data-track="cta_start_project" data-track-project={project.slug}>
-            {cs.ctaButton}
-            <span className="btn-icon">
-              <Icon name="arrowRight" className="h-4 w-4" />
-            </span>
-          </a>
+          <div className="hero-actions case-cta-actions">
+            <a className="btn btn-primary" href={`${home}#contact`} data-glow data-track="cta_start_project" data-track-project={project.slug}>
+              {cs.ctaButton}
+              <span className="btn-icon">
+                <Icon name="arrowRight" className="h-4 w-4" />
+              </span>
+            </a>
+            <a className="btn btn-ghost" href={whatsappFor(locale, locale === "fr" ? `un projet comme ${project.name}` : `a project like ${project.name}`)} target="_blank" rel="noopener" data-track-from={`case_${project.slug}`}>
+              WhatsApp<span className="sr-only"> {t.newTab}</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -303,6 +315,7 @@ export function CaseStudy({ t, locale, project, next }) {
       <CaseOverview t={t} locale={locale} project={project} />
       <CaseScreens t={t} locale={locale} project={project} />
       <CaseMobile t={t} locale={locale} project={project} />
+      <PlanCta locale={locale} serviceId={caseDetails[project.slug]?.services[0]} context={project.slug} />
       <CaseNext t={t} locale={locale} project={project} next={next} />
     </>
   );

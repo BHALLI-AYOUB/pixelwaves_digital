@@ -49,145 +49,197 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pixelwaves-digital.com/blog/" />
   </url>
   <url>
+    <loc>https://www.pixelwaves-digital.com/get-a-quote/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pixelwaves-digital.com/get-a-quote/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pixelwaves-digital.com/fr/demander-un-devis/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pixelwaves-digital.com/get-a-quote/" />
+  </url>
+  <url>
+    <loc>https://www.pixelwaves-digital.com/fr/demander-un-devis/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pixelwaves-digital.com/get-a-quote/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pixelwaves-digital.com/fr/demander-un-devis/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pixelwaves-digital.com/get-a-quote/" />
+  </url>
+  <url>
+    <loc>https://www.pixelwaves-digital.com/free-website-audit/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pixelwaves-digital.com/free-website-audit/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pixelwaves-digital.com/fr/audit-site-web-gratuit/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pixelwaves-digital.com/free-website-audit/" />
+  </url>
+  <url>
+    <loc>https://www.pixelwaves-digital.com/fr/audit-site-web-gratuit/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.pixelwaves-digital.com/free-website-audit/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.pixelwaves-digital.com/fr/audit-site-web-gratuit/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pixelwaves-digital.com/free-website-audit/" />
+  </url>
+  <url>
     <loc>https://www.pixelwaves-digital.com/services/website-development-casablanca/</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pixelwaves-digital.com/services/website-development-casablanca/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pixelwaves-digital.com/fr/services/creation-site-web-casablanca/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pixelwaves-digital.com/services/website-development-casablanca/" />
   </url>
   <url>
     <loc>https://www.pixelwaves-digital.com/fr/services/creation-site-web-casablanca/</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pixelwaves-digital.com/services/website-development-casablanca/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pixelwaves-digital.com/fr/services/creation-site-web-casablanca/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pixelwaves-digital.com/services/website-development-casablanca/" />
   </url>
   <url>
     <loc>https://www.pixelwaves-digital.com/services/ecommerce-development-morocco/</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pixelwaves-digital.com/services/ecommerce-development-morocco/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pixelwaves-digital.com/fr/services/creation-site-e-commerce-maroc/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pixelwaves-digital.com/services/ecommerce-development-morocco/" />
   </url>
   <url>
     <loc>https://www.pixelwaves-digital.com/fr/services/creation-site-e-commerce-maroc/</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pixelwaves-digital.com/services/ecommerce-development-morocco/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pixelwaves-digital.com/fr/services/creation-site-e-commerce-maroc/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pixelwaves-digital.com/services/ecommerce-development-morocco/" />
   </url>
   <url>
     <loc>https://www.pixelwaves-digital.com/services/saas-web-application-development/</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pixelwaves-digital.com/services/saas-web-application-development/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pixelwaves-digital.com/fr/services/developpement-application-web-saas/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pixelwaves-digital.com/services/saas-web-application-development/" />
   </url>
   <url>
     <loc>https://www.pixelwaves-digital.com/fr/services/developpement-application-web-saas/</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pixelwaves-digital.com/services/saas-web-application-development/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pixelwaves-digital.com/fr/services/developpement-application-web-saas/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pixelwaves-digital.com/services/saas-web-application-development/" />
   </url>
   <url>
     <loc>https://www.pixelwaves-digital.com/services/custom-platform-development/</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pixelwaves-digital.com/services/custom-platform-development/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pixelwaves-digital.com/fr/services/developpement-plateforme-sur-mesure/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pixelwaves-digital.com/services/custom-platform-development/" />
   </url>
   <url>
     <loc>https://www.pixelwaves-digital.com/fr/services/developpement-plateforme-sur-mesure/</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pixelwaves-digital.com/services/custom-platform-development/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pixelwaves-digital.com/fr/services/developpement-plateforme-sur-mesure/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pixelwaves-digital.com/services/custom-platform-development/" />
   </url>
   <url>
     <loc>https://www.pixelwaves-digital.com/services/mobile-app-development-casablanca/</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pixelwaves-digital.com/services/mobile-app-development-casablanca/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pixelwaves-digital.com/fr/services/developpement-application-mobile-casablanca/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pixelwaves-digital.com/services/mobile-app-development-casablanca/" />
   </url>
   <url>
     <loc>https://www.pixelwaves-digital.com/fr/services/developpement-application-mobile-casablanca/</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pixelwaves-digital.com/services/mobile-app-development-casablanca/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pixelwaves-digital.com/fr/services/developpement-application-mobile-casablanca/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pixelwaves-digital.com/services/mobile-app-development-casablanca/" />
   </url>
   <url>
     <loc>https://www.pixelwaves-digital.com/services/ui-ux-design-casablanca/</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pixelwaves-digital.com/services/ui-ux-design-casablanca/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pixelwaves-digital.com/fr/services/design-ui-ux-casablanca/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pixelwaves-digital.com/services/ui-ux-design-casablanca/" />
   </url>
   <url>
     <loc>https://www.pixelwaves-digital.com/fr/services/design-ui-ux-casablanca/</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pixelwaves-digital.com/services/ui-ux-design-casablanca/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pixelwaves-digital.com/fr/services/design-ui-ux-casablanca/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pixelwaves-digital.com/services/ui-ux-design-casablanca/" />
   </url>
   <url>
     <loc>https://www.pixelwaves-digital.com/services/website-redesign-morocco/</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pixelwaves-digital.com/services/website-redesign-morocco/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pixelwaves-digital.com/fr/services/refonte-site-web-maroc/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pixelwaves-digital.com/services/website-redesign-morocco/" />
   </url>
   <url>
     <loc>https://www.pixelwaves-digital.com/fr/services/refonte-site-web-maroc/</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pixelwaves-digital.com/services/website-redesign-morocco/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pixelwaves-digital.com/fr/services/refonte-site-web-maroc/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pixelwaves-digital.com/services/website-redesign-morocco/" />
   </url>
   <url>
     <loc>https://www.pixelwaves-digital.com/services/seo-website-performance-casablanca/</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pixelwaves-digital.com/services/seo-website-performance-casablanca/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pixelwaves-digital.com/fr/services/referencement-naturel-casablanca/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pixelwaves-digital.com/services/seo-website-performance-casablanca/" />
   </url>
   <url>
     <loc>https://www.pixelwaves-digital.com/fr/services/referencement-naturel-casablanca/</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pixelwaves-digital.com/services/seo-website-performance-casablanca/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pixelwaves-digital.com/fr/services/referencement-naturel-casablanca/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pixelwaves-digital.com/services/seo-website-performance-casablanca/" />
   </url>
   <url>
     <loc>https://www.pixelwaves-digital.com/services/business-workflow-automation-morocco/</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pixelwaves-digital.com/services/business-workflow-automation-morocco/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pixelwaves-digital.com/fr/services/automatisation-processus-maroc/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pixelwaves-digital.com/services/business-workflow-automation-morocco/" />
   </url>
   <url>
     <loc>https://www.pixelwaves-digital.com/fr/services/automatisation-processus-maroc/</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pixelwaves-digital.com/services/business-workflow-automation-morocco/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pixelwaves-digital.com/fr/services/automatisation-processus-maroc/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pixelwaves-digital.com/services/business-workflow-automation-morocco/" />
   </url>
   <url>
     <loc>https://www.pixelwaves-digital.com/services/digital-transformation-morocco/</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pixelwaves-digital.com/services/digital-transformation-morocco/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pixelwaves-digital.com/fr/services/transformation-digitale-maroc/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pixelwaves-digital.com/services/digital-transformation-morocco/" />
   </url>
   <url>
     <loc>https://www.pixelwaves-digital.com/fr/services/transformation-digitale-maroc/</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pixelwaves-digital.com/services/digital-transformation-morocco/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pixelwaves-digital.com/fr/services/transformation-digitale-maroc/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pixelwaves-digital.com/services/digital-transformation-morocco/" />
   </url>
   <url>
     <loc>https://www.pixelwaves-digital.com/services/online-booking-system-morocco/</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pixelwaves-digital.com/services/online-booking-system-morocco/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pixelwaves-digital.com/fr/services/creation-plateforme-reservation-maroc/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pixelwaves-digital.com/services/online-booking-system-morocco/" />
   </url>
   <url>
     <loc>https://www.pixelwaves-digital.com/fr/services/creation-plateforme-reservation-maroc/</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pixelwaves-digital.com/services/online-booking-system-morocco/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pixelwaves-digital.com/fr/services/creation-plateforme-reservation-maroc/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pixelwaves-digital.com/services/online-booking-system-morocco/" />
   </url>
   <url>
     <loc>https://www.pixelwaves-digital.com/services/website-maintenance-morocco/</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pixelwaves-digital.com/services/website-maintenance-morocco/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pixelwaves-digital.com/fr/services/maintenance-site-web-maroc/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pixelwaves-digital.com/services/website-maintenance-morocco/" />
   </url>
   <url>
     <loc>https://www.pixelwaves-digital.com/fr/services/maintenance-site-web-maroc/</loc>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.pixelwaves-digital.com/services/website-maintenance-morocco/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.pixelwaves-digital.com/fr/services/maintenance-site-web-maroc/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.pixelwaves-digital.com/services/website-maintenance-morocco/" />

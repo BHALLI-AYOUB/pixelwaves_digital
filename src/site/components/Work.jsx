@@ -1,5 +1,7 @@
 import React from "react";
 import { moreProjects, projects } from "../data/projects.mjs";
+import logos from "../data/logos.json";
+import { growthPaths } from "../data/growth.mjs";
 import { testimonials } from "../data/testimonials.mjs";
 import { casePaths } from "../data/site.mjs";
 import { BrowserFrame, Icon, PhoneFrame } from "./Brand.jsx";
@@ -90,32 +92,80 @@ function portfolioStats(work) {
   ];
 }
 
-export function Quote({ testimonial, locale, className = "quote" }) {
+const testimonialCopy = {
+  en: { caseLink: "Read the case study", pending: "Pending approval · local preview only", rating: (n) => `Rated ${n} out of 5 by the client`, cta: "Request a quote", ctaText: "Your project could be next." },
+  fr: { caseLink: "Voir l’étude de cas", pending: "En attente de validation · aperçu local uniquement", rating: (n) => `Note de ${n} sur 5 donnée par le client`, cta: "Demander un devis", ctaText: "Votre projet pourrait être le prochain." },
+};
+
+// One client testimonial. The logo, industry and case study come from the project.
+// `showCase` hides the case-study link on that project's own case page.
+export function Quote({ testimonial, locale, className = "quote", showCase = true, style }) {
+  const project = projects.find((item) => item.slug === testimonial.project);
+  const size = logos[testimonial.project];
+  const copy = testimonialCopy[locale];
+  const industry = testimonial.industry?.[locale] || project?.[locale].sector;
   return (
-    <figure className={className}>
-      <blockquote>
+    <figure className={`${className}${testimonial.pending ? " is-pending" : ""}`} data-reveal style={style}>
+      {testimonial.pending && <p className="quote-pending">{copy.pending}</p>}
+      {size && (
+        <picture className={`quote-logo${size.width / size.height < 1.5 ? " quote-logo--mark" : ""}`}>
+          <source type="image/webp" srcSet={`/public/clients/${testimonial.project}.webp`} />
+          <img src={`/public/clients/${testimonial.project}.png`} width={Math.round((size.width / size.height) * (size.width / size.height < 1.5 ? 40 : 28))} height={size.width / size.height < 1.5 ? 40 : 28} alt={`${testimonial.company} logo`} loading="lazy" decoding="async" />
+        </picture>
+      )}
+      <blockquote lang={testimonial.original === locale ? undefined : locale}>
         {/* French typography uses guillemets with narrow no-break spaces. */}
         <p>{locale === "fr" ? `«\u202f${testimonial.quote.fr}\u202f»` : `“${testimonial.quote.en}”`}</p>
       </blockquote>
       <figcaption>
-        {testimonial.name && <span className="quote-name">{testimonial.name}</span>}
-        <span className={testimonial.name ? "quote-role" : "quote-name"}>{testimonial.role[locale]}</span>
+        <span className="quote-who">
+          {testimonial.name && <span className="quote-name">{testimonial.name}</span>}
+          <span className="quote-name">{testimonial.role?.[locale] || testimonial.company}</span>
+          {industry && <span className="quote-role">{industry}</span>}
+          {typeof testimonial.rating === "number" && <span className="quote-role">{copy.rating(testimonial.rating)}</span>}
+        </span>
+        {showCase && project && (
+          <a className="quote-link link-underline" href={casePaths[locale](project.slug)} data-track="testimonial_case_open" data-track-project={project.slug}>
+            {copy.caseLink}
+            <span className="sr-only"> · {testimonial.company}</span>
+          </a>
+        )}
       </figcaption>
     </figure>
+  );
+}
+
+// A set of testimonials with an optional quote CTA. Renders nothing while none is approved.
+export function TestimonialList({ items, locale, className = "", quoteClassName = "quote", cta = false, context }) {
+  if (!items.length) return null;
+  const copy = testimonialCopy[locale];
+  return (
+    <>
+      <div className={`quotes ${items.length > 2 ? "quotes--grid" : ""} ${className}`.trim()}>
+        {items.map((testimonial, index) => (
+          <Quote key={testimonial.id} testimonial={testimonial} locale={locale} className={quoteClassName} style={{ "--d": `${(index % 3) * 80}ms` }} />
+        ))}
+      </div>
+      {cta && (
+        <div className="quotes-cta">
+          <p>{copy.ctaText}</p>
+          <a className="btn btn-primary" href={`${growthPaths.quote[locale]}#brief`} data-track="testimonials_quote" data-track-project={context} data-glow>
+            {copy.cta}
+            <span className="btn-icon" aria-hidden="true"><Icon name="arrowRight" className="h-4 w-4" /></span>
+          </a>
+        </div>
+      )}
+    </>
   );
 }
 
 function Testimonials({ t, locale }) {
   if (!testimonials.length) return null;
   return (
-    <div className="testimonials" data-reveal>
+    <div className="testimonials" aria-labelledby="testimonials-title">
       <p className="t-label">{t.work.testimonialsLabel}</p>
-      <h3 className="testimonials-title">{t.work.testimonialsTitle}</h3>
-      <div className="quotes">
-        {testimonials.map((testimonial) => (
-          <Quote key={testimonial.project} testimonial={testimonial} locale={locale} />
-        ))}
-      </div>
+      <h3 id="testimonials-title" className="testimonials-title">{t.work.testimonialsTitle}</h3>
+      <TestimonialList items={testimonials} locale={locale} cta context="home" />
     </div>
   );
 }

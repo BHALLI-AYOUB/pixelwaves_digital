@@ -5,7 +5,8 @@ const zlib = require("zlib");
 
 const host = "127.0.0.1";
 const port = Number(process.env.PORT) || 3000;
-const rootDir = __dirname;
+// SITE_ROOT serves another build folder, e.g. .preview/ for the testimonial preview.
+const rootDir = process.env.SITE_ROOT ? path.resolve(__dirname, process.env.SITE_ROOT) : __dirname;
 
 const contentTypes = {
   ".css": "text/css; charset=utf-8",
@@ -46,8 +47,8 @@ function resolvePath(urlPath) {
   return absolutePath;
 }
 
-const pageDirectory = /^(?:\/fr|\/(?:fr\/)?(?:services|solutions|blog)|\/(?:work|fr\/projets|(?:fr\/)?(?:services|solutions|blog))\/[^/.]+)$/;
-const rootAssets = /^\/(?:index\.html|404\.html|mentions-legales\.html|confidentialite\.html|app\.js|styles\.css|favicon\.ico|robots\.txt|sitemap\.xml|site\.webmanifest)$/;
+const pageDirectory = /^(?:\/fr|\/(?:fr\/)?(?:services|solutions|blog)|\/(?:get-a-quote|free-website-audit|fr\/demander-un-devis|fr\/audit-site-web-gratuit)|\/(?:work|fr\/projets|(?:fr\/)?(?:services|solutions|blog))\/[^/.]+)$/;
+const rootAssets = /^\/(?:index\.html|404\.html|mentions-legales\.html|confidentialite\.html|app(?:-quote|-audit)?\.js|styles\.css|favicon\.ico|robots\.txt|sitemap\.xml|site\.webmanifest)$/;
 
 function canonicalPath(pathname) {
   if (pathname === "/index.html") return "/";
@@ -80,7 +81,7 @@ async function serveStaticFile(req, res) {
 
   try {
     const relative = "/" + path.relative(rootDir, absolutePath);
-    if (!rootAssets.test(relative) && !/^\/(?:public|fr|services|solutions|blog|work)(?:\/|$)/.test(relative)) throw new Error("File not public");
+    if (!rootAssets.test(relative) && !/^\/(?:public|fr|services|solutions|blog|work|get-a-quote|free-website-audit)(?:\/|$)/.test(relative)) throw new Error("File not public");
     const stats = await fsp.stat(absolutePath);
     const filePath = stats.isDirectory() ? path.join(absolutePath, "index.html") : absolutePath;
     const data = await fsp.readFile(filePath);

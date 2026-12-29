@@ -76,18 +76,20 @@ export const legalPages = [
         heading: "Données collectées",
         body: [
           "Le formulaire prépare dans votre navigateur un brouillon avec votre nom, votre adresse email, le type de projet et votre message. Le téléphone, le délai et le budget sont facultatifs.",
+          "Le configurateur de projet (page « Demander un devis ») et la demande d’audit gratuit préparent eux aussi le message dans votre navigateur : type de projet, fonctionnalités, délai, budget indicatif si vous le choisissez, nom, entreprise, adresse du site, moyen de contact et commentaires. Rien n’est enregistré sur notre serveur.",
         ],
       },
       {
         heading: "Finalité et destinataires",
         body: [
           `Lorsque vous ouvrez WhatsApp, vos informations sont transmises à WhatsApp pour préremplir la conversation. ${site.name} reçoit votre brief lorsque vous envoyez le message dans WhatsApp. Nous utilisons ces informations pour répondre à votre demande et préparer une proposition.`,
+          "Sur la page d’audit, si vous lancez la mesure automatique, l’adresse publique du site à analyser est envoyée directement depuis votre navigateur à Google PageSpeed Insights. Aucune autre donnée du formulaire n’est transmise à Google. Les scores affichés proviennent de Google ; notre analyse manuelle vient ensuite.",
         ],
       },
       {
         heading: "Mesure d'audience",
         body: [
-          "Nous utilisons Umami Cloud pour mesurer l’audience sans cookies. Les statistiques portent sur les pages consultées, la provenance du trafic, les interactions avec les projets et les liens de contact, ainsi que les performances de chargement. Umami enregistre l’ouverture de WhatsApp depuis le brief et le contexte de la page. Les champs du formulaire et le texte du brouillon ne sont pas transmis à Umami.",
+          "Nous utilisons Umami Cloud pour mesurer l’audience sans cookies. Les statistiques portent sur les pages consultées, la provenance du trafic, les interactions avec les projets et les liens de contact, ainsi que les performances de chargement. Umami enregistre l’ouverture de WhatsApp depuis le brief, les étapes franchies dans le configurateur et la demande d’audit, ainsi que le contexte de la page, la langue, le type d’appareil et la campagne (paramètres UTM). Les champs du formulaire, l’adresse du site analysé, vos coordonnées et le texte du brouillon ne sont pas transmis à Umami.",
         ],
       },
       {

@@ -78,7 +78,7 @@ export default {
       reply: "to answer every brief",
     },
     testimonialsLabel: "Client words",
-    testimonialsTitle: "What our clients say.",
+    testimonialsTitle: "Trusted by ambitious brands.",
     moreTitle: "More projects",
     privateLabel: "Private project",
   },
@@ -248,7 +248,7 @@ export default {
 
   servicePage: {
     breadcrumb: "Services",
-    cta: "Get a quote",
+    cta: "Request a quote",
     work: "See our work",
     includedLabel: "What's included",
     stackLabel: "Technologies",

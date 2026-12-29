@@ -1,4 +1,5 @@
 import React from "react";
+import { auditCopy, growthPaths, quoteCopy } from "../data/growth.mjs";
 import { directoryPaths, servicePages, servicePaths } from "../data/services.mjs";
 import { site, whatsappFor } from "../data/site.mjs";
 import { Icon, Logo } from "./Brand.jsx";
@@ -209,6 +210,8 @@ export function SiteFooter({ t, locale, base = "", showLang = true, alternates }
               ))}
               <li><a href={directoryPaths[locale].solutions}>{locale === "fr" ? "Solutions par secteur" : "Solutions by industry"}</a></li>
               <li><a href={directoryPaths[locale].blog}>Blog</a></li>
+              <li><a href={growthPaths.quote[locale]}>{quoteCopy[locale].navLabel}</a></li>
+              <li><a href={growthPaths.audit[locale]}>{auditCopy[locale].navLabel}</a></li>
             </ul>
           </nav>
 

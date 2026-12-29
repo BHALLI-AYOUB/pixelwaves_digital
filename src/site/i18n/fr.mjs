@@ -78,7 +78,7 @@ export default {
       reply: "pour répondre à chaque brief",
     },
     testimonialsLabel: "Paroles de clients",
-    testimonialsTitle: "Ce que disent nos clients.",
+    testimonialsTitle: "Des marques qui nous font confiance.",
     moreTitle: "Autres projets",
     privateLabel: "Projet privé",
   },

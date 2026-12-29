@@ -19,7 +19,9 @@
     "optimize:images": "node scripts/optimize-images.mjs",
     "brand:assets": "node scripts/brand-assets.mjs",
     "blog:images": "node scripts/article-images.mjs",
-    "client:logos": "node scripts/client-logos.mjs"
+    "client:logos": "node scripts/client-logos.mjs",
+    "report:search-console": "node scripts/search-console-report.mjs",
+    "preview:testimonials": "npm run build:css && node --env-file-if-exists=.env scripts/build.mjs --preview-testimonials && SITE_ROOT=.preview PORT=${PORT:-4011} node server.js"
   },
   "dependencies": {
     "concurrently": "^9.2.1",

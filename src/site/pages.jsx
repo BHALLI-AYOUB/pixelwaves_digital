@@ -5,7 +5,9 @@ import { Contact, SiteFooter, WhatsAppFloat } from "./components/Contact.jsx";
 import { SiteHeader } from "./components/Header.jsx";
 import { Hero } from "./components/Hero.jsx";
 import { ServiceContent } from "./components/ServicePage.jsx";
+import { AuditContent, QuoteContent } from "./components/Growth.jsx";
 import { Faq, Process, Services } from "./components/Services.jsx";
+import { auditCopy, growthPaths, quoteCopy } from "./data/growth.mjs";
 import { Work } from "./components/Work.jsx";
 import { projects } from "./data/projects.mjs";
 import { directoryPaths, industryPages, serviceAlternates, servicePages, servicePaths } from "./data/services.mjs";
@@ -311,4 +313,87 @@ export function LegalPage({ t, page, assets }) {
       <SiteFooter t={t} locale="fr" base={base} showLang={false} />
     </Document>
   );
+}
+
+function growthJsonLd({ locale, pathname, name, description, faq, pageType, main }) {
+  const home = site.localePaths[locale];
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: site.name, item: absoluteUrl(home) },
+          { "@type": "ListItem", position: 2, name, item: absoluteUrl(pathname) },
+        ],
+      },
+      {
+        "@type": pageType,
+        "@id": absoluteUrl(`${pathname}#webpage`),
+        name,
+        description,
+        url: absoluteUrl(pathname),
+        inLanguage: locale,
+        isPartOf: { "@id": absoluteUrl("/#website") },
+        about: { "@id": absoluteUrl("/#organization") },
+        ...(main ? { mainEntity: { "@id": main["@id"] } } : {}),
+      },
+      ...(main ? [main] : []),
+      {
+        "@type": "FAQPage",
+        mainEntity: faq.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })),
+      },
+    ],
+  };
+}
+
+// The quote page is a ContactPage; the audit page describes the audit as a Service.
+// Neither carries prices: PixelWaves quotes each project individually.
+function GrowthPage({ t, locale, assets, kind }) {
+  const home = site.localePaths[locale];
+  const alternates = growthPaths[kind];
+  const pathname = alternates[locale];
+  const copy = (kind === "quote" ? quoteCopy : auditCopy)[locale];
+  const main =
+    kind === "audit"
+      ? {
+          "@type": "Service",
+          "@id": absoluteUrl(`${pathname}#service`),
+          name: copy.h1,
+          serviceType: copy.navLabel,
+          description: copy.metaDescription,
+          url: absoluteUrl(pathname),
+          provider: { "@type": "ProfessionalService", "@id": absoluteUrl("/#organization"), name: site.name },
+          areaServed: site.areaServed.map((name) => ({ "@type": "Country", name })),
+        }
+      : null;
+  return (
+    <Document
+      locale={locale}
+      t={t}
+      title={copy.metaTitle}
+      description={copy.metaDescription}
+      pathname={pathname}
+      alternates={alternates}
+      ogImage="/public/brand/og.jpg"
+      jsonLd={growthJsonLd({ locale, pathname, name: copy.navLabel, description: copy.metaDescription, faq: copy.faq, pageType: kind === "quote" ? ["WebPage", "ContactPage"] : "WebPage", main })}
+      assets={assets}
+      pageScript={assets.pageJs?.[kind]}
+    >
+      <SiteHeader t={t} locale={locale} base={home} alternates={alternates} />
+      <main id="main" data-analytics-page={kind === "quote" ? "quote_page_visit" : "audit_page_visit"}>
+        {kind === "quote" ? <QuoteContent t={t} locale={locale} /> : <AuditContent t={t} locale={locale} />}
+      </main>
+      <SiteFooter t={t} locale={locale} base={home} alternates={alternates} />
+      <WhatsAppFloat t={t} locale={locale} />
+    </Document>
+  );
+}
+
+export function QuotePage(props) {
+  return <GrowthPage {...props} kind="quote" />;
+}
+
+export function AuditPage(props) {
+  return <GrowthPage {...props} kind="audit" />;
 }

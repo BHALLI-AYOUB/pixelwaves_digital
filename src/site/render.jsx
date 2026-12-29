@@ -8,7 +8,9 @@ import { directoryAlternates, directoryPaths, industryPages, serviceAlternates, 
 import { absoluteUrl, caseAlternates, casePaths, site } from "./data/site.mjs";
 import en from "./i18n/en.mjs";
 import fr from "./i18n/fr.mjs";
-import { CasePage, HomePage, LegalPage, NotFoundPage, ServicePage } from "./pages.jsx";
+import { growthPaths } from "./data/growth.mjs";
+import { servicesUpdated } from "./data/service-extras.mjs";
+import { AuditPage, CasePage, HomePage, LegalPage, NotFoundPage, QuotePage, ServicePage } from "./pages.jsx";
 
 const translations = { en, fr };
 
@@ -76,7 +78,11 @@ export function renderPages({ assets }) {
     ...bilingual(site.localePaths, HomePage),
     ...["services", "solutions"].flatMap((directory) => bilingual(directoryAlternates(directory), DirectoryPage, { directory })),
     ...bilingual(directoryAlternates("blog"), BlogPage),
-    ...[...servicePages, ...industryPages].flatMap((page) => bilingual(serviceAlternates(page), ServicePage, { page })),
+    ...bilingual(growthPaths.quote, QuotePage).map((route) => ({ ...route, date: servicesUpdated })),
+    ...bilingual(growthPaths.audit, AuditPage).map((route) => ({ ...route, date: servicesUpdated })),
+    // Service pages gained benefits, use cases and guides on `servicesUpdated`; industry pages did not change.
+    ...servicePages.flatMap((page) => bilingual(serviceAlternates(page), ServicePage, { page }).map((route) => ({ ...route, date: servicesUpdated }))),
+    ...industryPages.flatMap((page) => bilingual(serviceAlternates(page), ServicePage, { page })),
     ...projects.flatMap((project, index) => bilingual(caseAlternates(project.slug), CasePage, { project, next: projects[(index + 1) % projects.length] })),
     ...articles.flatMap((article) => bilingual(articlePaths(article), ArticlePage, { article }).map((route) => ({ ...route, date: article.updated || article.published }))),
     ...legalPages.map((page) => ({ url: `/${page.path}`, element: <LegalPage t={fr} page={page} /> })),

@@ -11,8 +11,25 @@ const rootDir = process.cwd();
 
 const watch = process.argv.includes("--watch");
 const deploy = process.argv.includes("--deploy");
-const renderBundle = path.join(rootDir, ".build", "render.mjs");
-const outputDir = deploy ? path.join(rootDir, ".build", "static") : rootDir;
+// --preview-testimonials renders draft testimonials (marked "Pending approval") into
+// .preview/ for local review only. It can never be combined with a deploy build.
+const previewTestimonials = process.argv.includes("--preview-testimonials");
+if (previewTestimonials && (deploy || process.env.VERCEL)) {
+  console.error("[site] --preview-testimonials is local only and cannot be used for a deploy build.");
+  process.exit(1);
+}
+if (deploy) process.env.PW_DEPLOY_BUILD = "1";
+if (previewTestimonials) process.env.PW_TESTIMONIALS_PREVIEW = "1";
+else delete process.env.PW_TESTIMONIALS_PREVIEW;
+const renderBundle = path.join(rootDir, ".build", previewTestimonials ? "render-preview.mjs" : "render.mjs");
+const outputDir = deploy ? path.join(rootDir, ".build", "static") : previewTestimonials ? path.join(rootDir, ".preview") : rootDir;
+
+if (previewTestimonials) {
+  // Same static files as the real site, linked rather than copied.
+  await fs.rm(outputDir, { recursive: true, force: true });
+  await fs.mkdir(outputDir, { recursive: true });
+  for (const file of ["public", "favicon.ico", "styles.css"]) await fs.symlink(path.join(rootDir, file), path.join(outputDir, file));
+}
 
 if (deploy) {
   await fs.rm(outputDir, { recursive: true, force: true });
@@ -38,7 +55,12 @@ async function assetUrl(file) {
 
 async function writePages() {
   const { renderPages } = await import(`${pathToFileURL(renderBundle).href}?t=${Date.now()}`);
-  const assets = { css: await assetUrl("styles.css"), js: await assetUrl("app.js") };
+  const assets = {
+    css: await assetUrl("styles.css"),
+    js: await assetUrl("app.js"),
+    // Page-specific scripts, loaded after app.js only where their form is.
+    pageJs: { quote: await assetUrl("app-quote.js"), audit: await assetUrl("app-audit.js") },
+  };
   const pages = renderPages({ assets });
   for (const page of pages) {
     const target = path.join(outputDir, page.path);
@@ -64,8 +86,9 @@ const renderPlugin = {
 };
 
 const clientOptions = {
-  entryPoints: ["src/client/main.js"],
-  outfile: path.join(outputDir, "app.js"),
+  entryPoints: { app: "src/client/main.js", "app-quote": "src/client/quote-page.js", "app-audit": "src/client/audit-page.js" },
+  outdir: outputDir,
+  entryNames: "[name]",
   bundle: true,
   minify: !watch,
   format: "iife",
