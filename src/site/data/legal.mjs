@@ -83,7 +83,7 @@ export const legalPages = [
         heading: "Finalité et destinataires",
         body: [
           `Lorsque vous ouvrez WhatsApp, vos informations sont transmises à WhatsApp pour préremplir la conversation. ${site.name} reçoit votre brief lorsque vous envoyez le message dans WhatsApp. Nous utilisons ces informations pour répondre à votre demande et préparer une proposition.`,
-          "Sur la page d’audit, si vous lancez la mesure automatique, l’adresse publique du site à analyser est envoyée directement depuis votre navigateur à Google PageSpeed Insights. Aucune autre donnée du formulaire n’est transmise à Google. Les scores affichés proviennent de Google ; notre analyse manuelle vient ensuite.",
+          "Sur la page d’audit, si vous lancez le test Google PageSpeed Insights, l’adresse publique du site à analyser est transmise directement depuis votre navigateur à Google. Aucune autre donnée du formulaire n’est transmise à Google. Les scores affichés proviennent de Google ; notre analyse manuelle vient ensuite.",
         ],
       },
       {

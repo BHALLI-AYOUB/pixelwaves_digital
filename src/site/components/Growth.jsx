@@ -1,6 +1,6 @@
 import React from "react";
 import { brief } from "../data/brief.mjs";
-import { auditCopy, configuratorCopy, growthPaths, quoteCopy } from "../data/growth.mjs";
+import { auditCopy, configuratorCopy, growthPaths, pagespeedInPage, quoteCopy } from "../data/growth.mjs";
 import { site, whatsappFor } from "../data/site.mjs";
 import { Icon } from "./Brand.jsx";
 import { Faq } from "./Services.jsx";
@@ -292,12 +292,22 @@ function AuditForm({ t, locale }) {
           <input className="input" id="audit-url" name="url" type="url" inputMode="url" autoComplete="url" placeholder={a.urlPlaceholder} maxLength={300} required />
         </Field>
 
-        <div className="psi-card" data-psi>
+        {/* Google gives keyless PageSpeed API calls no quota, so by default the check opens
+            Google's own PageSpeed Insights page. PAGESPEED_IN_PAGE=1 at build time restores the
+            in-page API test (only once a working quota is available). */}
+        <div className="psi-card" data-psi data-psi-mode={pagespeedInPage ? "api" : "link"}>
           <p className="psi-title">{a.psiTitle}</p>
-          <p className="psi-text">{a.psiText}</p>
-          <button className="btn btn-ghost btn-sm" type="button" data-psi-run>
-            {a.psiRun}
-          </button>
+          <p className="psi-text">{pagespeedInPage ? a.psiText : a.psiLinkText}</p>
+          {pagespeedInPage ? (
+            <button className="btn btn-ghost btn-sm" type="button" data-psi-run>
+              {a.psiRun}
+            </button>
+          ) : (
+            <a className="btn btn-ghost btn-sm" href="https://pagespeed.web.dev/" target="_blank" rel="noopener noreferrer" data-psi-open>
+              {a.psiOpen}
+              <span className="sr-only"> ({locale === "fr" ? "nouvel onglet" : "opens in a new tab"})</span>
+            </a>
+          )}
           <div className="psi-result" role="status" aria-live="polite" data-psi-result />
         </div>
 
